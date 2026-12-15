@@ -1,0 +1,10 @@
+# Publica a raiz do repositório como site estático (sem etapa de build).
+[build]
+  publish = "."
+  command = ""
+
+# Mantém o endereço antigo do arquivo funcionando.
+[[redirects]]
+  from = "/portfolio-nicollas-bento.html"
+  to = "/"
+  status = 301
