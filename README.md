@@ -1,6 +1,6 @@
 # Portfólio — Nicollas Bento
 
-Portfólio profissional desenvolvido para apresentar minha experiência em Marketing Digital, Social Media, SEO, Conteúdo e Performance.
+Portfólio profissional com destaque para minha atuação como **UGC Campaign Manager na NOVA**, além da trajetória em Performance, SEO, Social Media e Conteúdo.
 
 ## 📌 Sobre
 
@@ -22,24 +22,20 @@ O objetivo é demonstrar não apenas resultados, mas também minha forma de pens
 
 ```text
 /
-├── index.html
-├── css/
-├── js/
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   └── ...
+├── portfolio-nicollas-bento.html   # página única: HTML, CSS, JS e imagens embutidas
 └── README.md
 ```
 
 ## ✨ Principais seções
 
-- Hero
-- Sobre mim
-- Experiência profissional
+- Hero com indicadores da operação de UGC
+- NOVA: funil consolidado, resultados por marca, análise estratégica e operação
+- Método
+- Antes da NOVA (resultados anteriores)
 - Cases
 - Competências
-- Ferramentas
+- Experiência profissional
+- Sobre
 - Contato
 
 ## 🎯 Objetivos do projeto
@@ -70,23 +66,15 @@ O site foi construído priorizando:
 
 ## 🔗 Portfólio online
 
-> Adicione aqui o link quando publicar.
-
-Exemplo:
-
-https://seuusuario.github.io/portfolio
-
-ou
-
-https://seudominio.com
+https://nicollasbento.netlify.app/
 
 ## 👤 Autor
 
 **Nicollas Bento**
 
-Analista de Conteúdo • SEO • Social Media • Marketing Digital
+UGC Campaign Manager • Performance • Conteúdo
 
-Especializado em transformar dados, comportamento do usuário e estratégia de conteúdo em crescimento orgânico e resultados de negócio.
+Gerencio campanhas de UGC para anúncios de marcas DTC como um funil de performance, da seleção de criadores ao anúncio no ar.
 
 ### Contato
 
