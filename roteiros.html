@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roteiros de UGC · Nicollas Bento</title>
+  <meta name="description" content="Exemplos de roteiros de UGC escritos por Nicollas Bento para campanhas em 5 mercados europeus.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080A;
+      --bg-2: #0E0E12;
+      --surface: #131317;
+      --surface-2: #1A1A20;
+      --fg: #F5F5F4;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --border: rgba(255,255,255,0.09);
+      --border-2: rgba(255,255,255,0.16);
+      --accent: #4ADE80;
+      --accent-ink: #052E14;
+      --accent-2: #A78BFA;
+      --accent-soft: rgba(74,222,128,0.12);
+      --accent-2-soft: rgba(167,139,250,0.14);
+
+      --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+      --container: 1160px;
+      --gutter: clamp(20px, 4vw, 32px);
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; padding: 0; }
+    p { margin: 0; text-wrap: pretty; }
+    h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: clamp(72px, 10vw, 128px); position: relative; }
+    .section-tight { padding-block: clamp(48px, 6vw, 72px); }
+    .divider { border-top: 1px solid var(--border); }
+
+    h2, .h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.01em; }
+    h2 em, h1 em { font-style: italic; color: var(--accent); }
+    h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ''; width: 18px; height: 1px; background: currentColor; }
+    .meta { font-family: var(--font-mono); font-size: 12px; color: var(--dim); letter-spacing: 0.02em; }
+    .num { font-variant-numeric: tabular-nums; }
+    .section-head { display: grid; gap: 18px; max-width: 720px; margin-bottom: clamp(40px, 5vw, 64px); }
+
+    /* Nav */
+    .topnav { position: fixed; inset: 0 0 auto 0; z-index: 40; border-bottom: 1px solid transparent; transition: background .25s, border-color .25s; }
+    .topnav.scrolled { background: rgba(8,8,10,0.78); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border-bottom-color: var(--border); }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
+    .logo { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.01em; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .topnav nav { display: flex; gap: 26px; }
+    .topnav nav a { font-size: 14px; color: var(--muted); transition: color .15s; white-space: nowrap; }
+    .topnav nav a:hover, .topnav nav a.active { color: var(--fg); }
+    .topnav nav a.nav-nova { color: var(--accent); }
+    @media (max-width: 900px) {
+      .topnav-inner { flex-wrap: wrap; row-gap: 8px; }
+      .topnav nav { order: 3; width: 100%; overflow-x: auto; gap: 20px; padding-bottom: 4px; scrollbar-width: none; }
+      .topnav nav::-webkit-scrollbar { display: none; }
+      .topnav { background: rgba(8,8,10,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 12px 20px; border-radius: 999px; border: 1px solid transparent; font-size: 15px; font-weight: 500; transition: transform .12s, background .2s, border-color .2s, color .2s, box-shadow .2s; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 30px -8px rgba(74,222,128,0.55); }
+    .btn-primary:hover { background: #6EE7A0; }
+    .btn-secondary { border-color: var(--border-2); color: var(--fg); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.3); }
+    .btn-sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
+    .arrow::after { content: '→'; transition: transform .15s; }
+    .arrow:hover::after { transform: translateX(3px); }
+
+    .tag { display: inline-flex; align-items: center; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; color: var(--muted); background: rgba(255,255,255,0.02); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(74,222,128,0.35); background: var(--accent-soft); color: var(--accent); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .chip .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px rgba(74,222,128,0.2); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .4; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: clamp(120px, 14vw, 168px) 0 clamp(64px, 8vw, 96px); }
+    .hero::before {
+      content: ''; position: absolute; inset: -20% -10% auto -10%; height: 90%;
+      background:
+        radial-gradient(40% 50% at 78% 30%, rgba(167,139,250,0.16), transparent 70%),
+        radial-gradient(35% 45% at 18% 20%, rgba(74,222,128,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+      background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 8.4vw, 112px); line-height: 0.92; letter-spacing: -0.02em; margin: 22px 0 22px; }
+    .hero-role { font-size: clamp(18px, 2vw, 22px); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 16px; }
+    .hero-role strong { color: var(--accent); font-weight: 600; }
+    .hero .lead { margin-bottom: 32px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-media { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 50px 100px -40px rgba(0,0,0,0.9); }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+    .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(8,8,10,0.85)); }
+    .hero-badge { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(14,14,18,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+    .hero-badge-logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
+    .hero-badge strong { display: block; font-size: 15px; }
+    .hero-badge span { font-size: 13px; color: var(--muted); }
+
+    .kpi-strip { position: relative; z-index: 1; margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: var(--radius-lg); background: rgba(19,19,23,0.7); backdrop-filter: blur(8px); }
+    .kpi { padding: 24px 26px; }
+    .kpi + .kpi { border-left: 1px solid var(--border); }
+    .kpi-num { font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 58px); line-height: 1; letter-spacing: -0.01em; }
+    .kpi-label { margin-top: 8px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .kpi-src { margin-top: 14px; font-size: 11.5px; color: var(--dim); font-family: var(--font-mono); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-media { max-width: 420px; }
+      .hero-photo { max-width: 420px; justify-self: start; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi:nth-child(3) { border-left: 0; }
+      .kpi:nth-child(n+3) { border-top: 1px solid var(--border); }
+    }
+
+    /* Brands */
+    .brands { display: grid; gap: 28px; }
+    .brand-row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; }
+    .brand-row .meta { text-transform: uppercase; letter-spacing: 0.08em; }
+    .brand-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .brand-pill { padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: var(--fg); background: var(--surface); }
+    .brand-pill.nova { border-color: rgba(74,222,128,0.28); }
+    .brand-pill:not(.nova) { color: var(--muted); background: transparent; }
+    .logo-cell { display: grid; place-items: center; height: 52px; min-width: 110px; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 600; font-size: 14px; }
+    .logo-cell img { max-height: 24px; width: auto; filter: grayscale(1) brightness(1.4) contrast(0.9); opacity: .75; transition: filter .2s, opacity .2s; border-radius: 3px; }
+    .logo-cell:hover img { filter: none; opacity: 1; }
+    @media (max-width: 760px) { .brand-row { grid-template-columns: 1fr; gap: 12px; } }
+
+    /* NOVA feature */
+    .nova { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 18%, var(--bg-2) 82%, var(--bg) 100%); }
+    .nova-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 72px); align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+    .nova-role { display: grid; gap: 14px; }
+    .role-card { border: 1px solid rgba(74,222,128,0.25); background: linear-gradient(160deg, rgba(74,222,128,0.08), rgba(167,139,250,0.06) 60%, transparent); border-radius: var(--radius-lg); padding: 24px 26px; }
+    .role-card .meta { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .role-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 30px; margin: 6px 0 10px; letter-spacing: 0; }
+    .role-card p { color: var(--muted); font-size: 15px; }
+    .role-card ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .role-card li { font-size: 14.5px; color: var(--fg); display: grid; grid-template-columns: 16px 1fr; gap: 8px; }
+    .role-card li::before { content: '↳'; color: var(--accent); }
+    @media (max-width: 900px) { .nova-head { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 34px); }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 20px; margin-bottom: 26px; }
+    .panel-head h3 { font-size: 19px; }
+    .panel-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 980px) { .panel-grid { grid-template-columns: 1fr; } }
+
+    /* Funnel */
+    .funnel { display: grid; gap: 4px; }
+    .f-row { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; padding: 8px 0; position: relative; }
+    .f-label strong { display: block; font-size: 14.5px; font-weight: 600; }
+    .f-label span { font-size: 12.5px; color: var(--dim); }
+    .f-track { position: relative; height: 34px; display: flex; align-items: center; gap: 12px; }
+    .f-bar { height: 100%; width: var(--w); min-width: 4px; background: var(--accent); border-radius: 0 4px 4px 0; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .in .f-bar, .in .b-bar { transform: scaleX(1); }
+    .f-bar.alt { background: var(--accent-2); }
+    .f-val { font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+    .f-val small { color: var(--dim); font-size: 12px; margin-left: 6px; }
+    .f-conv { grid-column: 2; font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); padding-left: 2px; margin: -4px 0 -2px; }
+    .f-conv b { color: var(--accent); font-weight: 500; }
+    .f-row:hover .f-bar { filter: brightness(1.15); }
+    .f-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+    .f-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; vertical-align: -1px; }
+    @media (max-width: 640px) {
+      .f-row { grid-template-columns: 1fr; gap: 6px; }
+      .f-conv { grid-column: 1; }
+    }
+
+    .rate-list { display: grid; gap: 0; }
+    .rate { padding: 18px 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; }
+    .rate:first-child { border-top: 0; padding-top: 0; }
+    .rate-num { font-family: var(--font-display); font-size: 40px; line-height: 1; grid-row: span 2; min-width: 3.2ch; }
+    .rate-title { font-size: 14.5px; font-weight: 600; }
+    .rate-desc { font-size: 13.5px; color: var(--muted); grid-column: 2; }
+
+    /* Brand bars */
+    .bars { display: grid; gap: 10px; }
+    .b-row { display: grid; grid-template-columns: 150px 1fr 150px; gap: 14px; align-items: center; font-size: 14px; }
+    .b-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-track { height: 22px; position: relative; display: flex; gap: 2px; }
+    .b-bar { height: 100%; width: var(--w); background: var(--accent); border-radius: 0 4px 4px 0; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .b-val { font-family: var(--font-mono); font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+    .b-val b { color: var(--fg); font-weight: 500; }
+    .b-row:hover .b-bar { filter: brightness(1.15); }
+    @media (max-width: 640px) { .b-row { grid-template-columns: 100px 1fr; } .b-val { grid-column: 2; text-align: left; margin-top: -6px; } }
+
+    .tip { position: fixed; z-index: 90; pointer-events: none; padding: 8px 12px; border-radius: 8px; background: #0B0B0E; border: 1px solid var(--border-2); font-size: 12.5px; color: var(--fg); box-shadow: 0 12px 30px rgba(0,0,0,.5); opacity: 0; transition: opacity .12s; max-width: 260px; }
+    .tip.show { opacity: 1; }
+
+    details.table-view { margin-top: 18px; }
+    details.table-view summary { cursor: pointer; font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+    details.table-view table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    details.table-view th, details.table-view td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    details.table-view th:first-child, details.table-view td:first-child { text-align: left; }
+    details.table-view th { color: var(--dim); font-weight: 500; font-family: var(--font-mono); font-size: 11.5px; }
+    .table-scroll { overflow-x: auto; }
+
+    /* Insights */
+    .insights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .insight { padding: 26px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: 10px; align-content: start; transition: border-color .2s, transform .2s; }
+    .insight:hover { border-color: var(--border-2); transform: translateY(-2px); }
+    .insight .meta { color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; }
+    .insight h4 { font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+    .insight p { font-size: 14.5px; color: var(--muted); }
+    .insight .so { font-size: 14px; color: var(--fg); padding-top: 10px; border-top: 1px dashed var(--border); }
+    .insight .so b { color: var(--accent); font-weight: 600; }
+    .insights-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1100px) { .insights-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .insights { grid-template-columns: 1fr; } }
+
+    /* System */
+    .system { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .sys { padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: rgba(255,255,255,0.015); }
+    .sys-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 16px; }
+    .sys-icon svg { width: 18px; height: 18px; }
+    .sys h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .sys p { font-size: 14px; color: var(--muted); }
+    @media (max-width: 900px) { .system { grid-template-columns: 1fr; } }
+
+    .source-note { margin-top: 28px; font-size: 12.5px; color: var(--dim); font-family: var(--font-mono); line-height: 1.6; max-width: 90ch; }
+
+    /* Approach */
+    .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .step { padding: 26px 22px; background: var(--surface); position: relative; }
+    .step + .step { border-left: 1px solid var(--border); }
+    .step-n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 26px; display: block; }
+    .step h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .step p { font-size: 13.5px; color: var(--muted); }
+    .step .kpi-tag { margin-top: 14px; display: inline-block; font-family: var(--font-mono); font-size: 11px; color: var(--accent-2); }
+    @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } .step:nth-child(odd) { border-left: 0; } .step:nth-child(n+3) { border-top: 1px solid var(--border); } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .step + .step { border-left: 0; border-top: 1px solid var(--border); } }
+
+    /* Track record */
+    .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .record { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    .record-num { font-family: var(--font-display); font-size: clamp(42px, 4.5vw, 60px); line-height: 1; }
+    .record h4 { font-size: 15.5px; font-weight: 600; margin: 14px 0 6px; }
+    .record p { font-size: 14px; color: var(--muted); }
+    .record .meta { display: block; margin-top: 16px; }
+    @media (max-width: 900px) { .records { grid-template-columns: 1fr; } }
+
+    /* Cases */
+    .case-row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--border); }
+    .case-row:first-of-type { border-top: 0; padding-top: 0; }
+    .case-body { display: grid; gap: 12px; cursor: pointer; }
+    .case-body .meta { text-transform: uppercase; letter-spacing: 0.08em; }
+    .case-body h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; letter-spacing: 0; transition: color .15s; }
+    .case-body:hover h3 { color: var(--accent); }
+    .case-body p { color: var(--muted); font-size: 15px; max-width: 54ch; }
+    .case-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .case-cta { font-size: 14px; font-weight: 500; display: inline-flex; gap: 6px; }
+    .case-body:hover .case-cta { color: var(--accent); }
+    .case-featured { border: 1px solid rgba(74,222,128,0.25); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 36px); background: linear-gradient(160deg, rgba(74,222,128,0.06), transparent 60%); margin-bottom: clamp(28px, 4vw, 48px); }
+    .case-visual { border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-2); padding: 26px; aspect-ratio: 4 / 3; display: grid; align-content: space-between; position: relative; overflow: hidden; }
+    .case-visual::before { content: ''; position: absolute; inset: auto -20% -40% auto; width: 70%; height: 70%; background: radial-gradient(circle, rgba(74,222,128,0.18), transparent 70%); }
+    .cv-top { display: flex; justify-content: space-between; align-items: center; position: relative; }
+    .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; position: relative; }
+    .cv-grid div strong { display: block; font-family: var(--font-display); font-size: clamp(34px, 3.6vw, 48px); font-weight: 400; line-height: 1; }
+    .cv-grid div span { font-size: 12.5px; color: var(--muted); }
+    @media (max-width: 900px) { .case-row { grid-template-columns: 1fr; } }
+
+    .case-carousel { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--surface); aspect-ratio: 4 / 3; }
+    .case-carousel-track { display: flex; height: 100%; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+    .case-carousel-slide { flex: 0 0 100%; height: 100%; position: relative; }
+    .case-carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .case-carousel-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(8,8,10,0.75)); }
+    .case-carousel-badge { position: absolute; left: 14px; bottom: 12px; z-index: 2; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .case-carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; background: rgba(8,8,10,.55); border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; opacity: 0; transition: opacity .2s; z-index: 3; }
+    .case-carousel:hover .case-carousel-nav, .case-carousel-nav:focus-visible { opacity: 1; }
+    .case-carousel-nav.prev { left: 10px; } .case-carousel-nav.next { right: 10px; }
+    .case-carousel-nav svg { width: 15px; height: 15px; }
+    .case-carousel-dots { position: absolute; bottom: 12px; right: 14px; z-index: 3; display: flex; gap: 5px; }
+    .case-carousel-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.35); transition: width .2s, background .2s; }
+    .case-carousel-dot.active { background: var(--fg); width: 18px; }
+    .case-carousel.single .case-carousel-nav, .case-carousel.single .case-carousel-dots { display: none; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    .skill.feature { grid-column: span 3; border-color: rgba(74,222,128,0.25); background: linear-gradient(160deg, rgba(74,222,128,0.06), var(--surface) 55%); display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
+    .skill h4 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .skill.feature h4 { margin-bottom: 6px; }
+    .skill.feature p { color: var(--muted); font-size: 14px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 900px) { .skills { grid-template-columns: 1fr; } .skill.feature { grid-column: auto; grid-template-columns: 1fr; } }
+
+    /* Experience */
+    .exp-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .exp-sticky { position: sticky; top: 100px; }
+    .exp-item { border-top: 1px solid var(--border); }
+    .exp-item:last-child { border-bottom: 1px solid var(--border); }
+    .exp-trigger { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 22px 0; text-align: left; }
+    .exp-company { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; transition: color .15s; }
+    .exp-trigger:hover .exp-company { color: var(--accent); }
+    .exp-now { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(74,222,128,0.35); border-radius: 999px; padding: 3px 8px; }
+    .exp-meta { color: var(--dim); font-size: 13px; font-family: var(--font-mono); margin-top: 2px; }
+    .exp-chevron { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 999px; display: grid; place-items: center; color: var(--muted); transition: transform .2s, border-color .2s, color .2s; }
+    .exp-item.open .exp-chevron { transform: rotate(45deg); border-color: var(--accent); color: var(--accent); }
+    .exp-panel { display: none; padding: 0 0 28px; color: var(--muted); font-size: 15px; }
+    .exp-item.open .exp-panel { display: block; }
+    .exp-panel ul { margin: 12px 0 0; padding-left: 18px; }
+    .exp-panel li + li { margin-top: 6px; }
+    .exp-panel li b { color: var(--fg); font-weight: 600; }
+    @media (max-width: 900px) { .exp-grid { grid-template-columns: 1fr; } .exp-sticky { position: static; } }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .photo-frame { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4 / 5; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+    .fact { padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .fact .meta { color: var(--accent); margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: .08em; }
+    .fact p { font-size: 14px; color: var(--muted); }
+    @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .photo-frame { max-width: 360px; } .facts { grid-template-columns: 1fr; } }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2 { font-size: clamp(44px, 6vw, 80px); }
+    .contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; text-align: left; }
+    .contact-card { padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .contact-card:hover { border-color: rgba(74,222,128,0.4); transform: translateY(-2px); box-shadow: 0 0 40px rgba(74,222,128,0.1); }
+    .contact-card .meta { display: block; margin-bottom: 8px; }
+    .contact-card strong { font-size: 15px; word-break: break-word; }
+    .status { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+    @media (max-width: 800px) { .contact-links { grid-template-columns: 1fr; } }
+
+    .pagefoot { padding-block: 40px; border-top: 1px solid var(--border); color: var(--dim); font-size: 13px; }
+    .pagefoot .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* Modal */
+    .modal-root { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-root.open { display: flex; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(8,8,10,0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .modal-panel { position: relative; width: min(720px, 100%); max-height: min(88vh, 860px); overflow: auto; background: #111115; border: 1px solid var(--border-2); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); box-shadow: 0 30px 90px rgba(0,0,0,.7); animation: modalIn .22s ease; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); display: grid; place-items: center; color: var(--muted); }
+    .modal-close:hover { color: var(--fg); border-color: var(--fg); }
+    .modal-panel h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 12px; }
+    .modal-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 6px 0 4px; }
+    .modal-kpis div { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+    .modal-kpis strong { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1; }
+    .modal-kpis span { font-size: 12px; color: var(--muted); }
+    .modal-block + .modal-block { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .modal-block h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+    .modal-block p, .modal-block li { color: var(--muted); font-size: 15px; }
+    .modal-block ul { margin: 0; padding-left: 18px; }
+    .modal-block li + li { margin-top: 6px; }
+    .modal-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    body.modal-open { overflow: hidden; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .f-bar, .b-bar { transition: none; opacity: 1; transform: none; }
+      .chip .dot { animation: none; }
+    }
+  
+    /* --- v3: idioma, trajetória, foto do hero --- */
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 12px; top: 12px; z-index: 100; background: var(--bg); padding: 8px 12px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-switch { display: inline-flex; border: 1px solid var(--border-2); border-radius: 999px; padding: 3px; }
+    .lang-switch button { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; color: var(--muted); transition: background .15s, color .15s; }
+    .lang-switch button:hover { color: var(--fg); }
+    .lang-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+    .cc { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; color: var(--dim); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; margin-left: 4px; vertical-align: 1px; }
+    mark.todo { background: rgba(250,204,21,.14); color: #FDE68A; border-radius: 4px; padding: 0 4px; }
+
+    .hero-photo { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 500px; justify-self: end; }
+    .hero-photo::before { content: ''; position: absolute; inset: 8% -6% 4% 6%; background: radial-gradient(closest-side, rgba(167,139,250,0.28), rgba(74,222,128,0.10) 60%, transparent); filter: blur(30px); z-index: 0; }
+    .hero-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 58%, transparent 100%);
+              mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 58%, transparent 100%); }
+
+    .journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+    .journey::before { content: ''; position: absolute; top: 6px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--border-2), var(--accent)); }
+    .jstep { position: relative; padding: 34px 24px 0 0; display: grid; gap: 10px; align-content: start; }
+    .jstep::before { content: ''; position: absolute; top: 0; left: 0; width: 13px; height: 13px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border-2); }
+    .jstep.now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(74,222,128,.18); }
+    .j-n { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); }
+    .jstep.now .j-n { color: var(--accent); }
+    .jstep h4 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+    .j-co { font-family: var(--font-mono); font-size: 12px; color: var(--fg); }
+    .jstep p { font-size: 14px; color: var(--muted); }
+    .jstep .j-co { color: var(--fg); }
+    .jstep .j-ugc { color: var(--fg); padding-top: 10px; border-top: 1px dashed var(--border); }
+    .j-ugc b { color: var(--accent); font-weight: 600; }
+    @media (max-width: 980px) {
+      .journey { grid-template-columns: 1fr; }
+      .journey::before { top: 0; bottom: 0; left: 6px; right: auto; width: 1px; height: auto; background: linear-gradient(180deg, var(--border-2), var(--accent)); }
+      .jstep { padding: 0 0 32px 34px; }
+    }
+    .case-visual.alt::before { background: radial-gradient(circle, rgba(167,139,250,0.22), transparent 70%); }
+    .case-thumbs { display: flex; gap: 10px; align-items: flex-end; justify-content: center; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); cursor: zoom-in; overflow-x: auto; }
+    .case-thumbs img { flex: 0 1 auto; min-width: 0; width: auto; height: auto; max-height: 260px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); transition: transform .2s; }
+    .case-thumbs:hover img { transform: translateY(-2px); }
+    @media (max-width: 640px) { .case-thumbs img { max-height: 200px; } }
+    .modal-panel { width: min(900px, 100%); }
+    .modal-gallery { display: flex; gap: 12px; margin: 4px 0 22px; align-items: flex-start; }
+    .modal-gallery img { flex: 1 1 0; min-width: 0; max-width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-2); }
+    @media (max-width: 640px) { .modal-gallery { flex-wrap: wrap; } .modal-gallery img { flex: 1 1 40%; } }
+    .scripts-cta { margin-top: 28px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 20px 24px; border: 1px solid rgba(74,222,128,0.3); border-radius: var(--radius-lg); background: linear-gradient(160deg, rgba(74,222,128,0.08), transparent 70%); transition: border-color .2s, transform .2s; }
+    .scripts-cta:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .scripts-cta .meta { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+    .scripts-cta strong { font-size: 16px; font-weight: 600; }
+    .scripts-cta .arrow { color: var(--accent); font-weight: 500; font-size: 14px; display: inline-flex; gap: 6px; }
+    @media (max-width: 700px) { .scripts-cta { grid-template-columns: 1fr; gap: 8px; } }
+  
+    .sp-hero { padding: clamp(120px, 14vw, 160px) 0 clamp(40px, 5vw, 64px); }
+    .sp-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 88px); line-height: .95; margin: 8px 0 20px; }
+    .sp-hero h1 em { font-style: italic; color: var(--accent); }
+    .sp-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
+    .scripts { display: grid; gap: 14px; padding-bottom: clamp(72px, 10vw, 120px); }
+    .script { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    .script[open] { border-color: rgba(74,222,128,0.3); }
+    .script summary { list-style: none; cursor: pointer; padding: 24px 26px; display: grid; gap: 10px; }
+    .script summary::-webkit-details-marker { display: none; }
+    .s-top { display: flex; gap: 12px; align-items: center; }
+    .s-n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+    .script h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.05; }
+    .s-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .s-angle { color: var(--muted); font-size: 15px; max-width: 80ch; }
+    .s-open { font-size: 14px; font-weight: 500; color: var(--accent); }
+    .s-open::after { content: ' +'; }
+    .script[open] .s-open::after { content: ' −'; }
+    .s-body { padding: 0 26px 28px; border-top: 1px solid var(--border); }
+    .s-body h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin: 24px 0 10px; }
+    .s-hooks, .s-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .s-hooks li { font-size: 15px; display: grid; grid-template-columns: 170px 1fr; gap: 12px; }
+    .h-tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); padding-top: 3px; }
+    .s-list li { font-size: 14.5px; color: var(--muted); padding-left: 18px; position: relative; }
+    .s-list li::before { content: '↳'; position: absolute; left: 0; color: var(--accent); }
+    .s-list:not(.notes) li { color: var(--fg); }
+    .s-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .s-table th { text-align: left; font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .s-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+    .s-table td.b-k { font-family: var(--font-mono); font-size: 12px; color: var(--fg); white-space: nowrap; }
+    .s-table td.b-say { color: var(--fg); }
+    @media (max-width: 700px) { .s-hooks li { grid-template-columns: 1fr; gap: 2px; } .s-table, .s-table tbody, .s-table tr, .s-table td { display: block; } .s-table thead { display: none; } .s-table tr { border-bottom: 1px solid var(--border); padding: 8px 0; } .s-table td { border: 0; padding: 4px 0; } }
+  </style>
+</head>
+<body>
+  <header class="topnav scrolled">
+    <div class="container topnav-inner">
+      <a href="/" class="logo">Nicollas Bento<span>.</span></a>
+      <nav aria-label="Main"><a href="/#cases"><x-t data-i18n="r65">← Voltar ao portfólio</x-t></a></nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn btn-primary btn-sm" href="/#contato"><x-t data-i18n="r66">Contato</x-t></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="sp-hero">
+      <div class="container">
+        <p class="eyebrow"><x-t data-i18n="r67">Prova de habilidade</x-t></p>
+        <h1><x-t data-i18n="r68">Roteiros de <em>UGC</em></x-t></h1>
+        <p class="lead"><x-t data-i18n="r69">Oito roteiros que escrevi ou adaptei para campanhas de UGC pagas, cada um com hooks para teste, roteiro por cena, CTA e notas de produção. Marcas e creators omitidos. Os roteiros estão em inglês, o idioma de revisão com os clientes; cada vídeo foi gravado no idioma do mercado.</x-t></p>
+        <div class="sp-stats"><span class="tag"><x-t data-i18n="r70">8 roteiros</x-t></span><span class="tag"><x-t data-i18n="r71">5 mercados</x-t></span><span class="tag"><x-t data-i18n="r72">4 idiomas de gravação</x-t></span><span class="tag"><x-t data-i18n="r73">23 hooks</x-t></span></div>
+        <div class="hero-cta">
+          <a class="btn btn-primary arrow" href="#drive" target="_blank" rel="noopener noreferrer" id="drive-link"><x-t data-i18n="r74">Ver os vídeos finais no Google Drive</x-t></a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container scripts">
+      <details class="script reveal" id="s1">
+        <summary>
+          <div class="s-top"><span class="s-n">01</span><span class="meta"><x-t data-i18n="r1">Shot anti-ressaca</x-t> · <x-t data-i18n="r2">Reino Unido · EN</x-t></span></div>
+          <h3>&quot;I found this&quot;</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r3">UGC · descoberta</x-t></span><span class="tag">~60s</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">Solution aware. The product is in her hand from the first second; the video opens on the find. One take to camera, walking with the phone during a real routine (skincare, outfit, makeup).</p>
+          <span class="s-open"><x-t data-i18n="r4">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Social drinkers</span>“Guys, you have no idea what I just found. It&#x27;s a hangover shot. Yes, I know, we&#x27;ve all seen those. Hear me out.”</li><li><span class="h-tag">Korean culture fans</span>“If you love anything Korean, the skincare, the food, the K-pop, you need to see what I just found out.”</li><li><span class="h-tag">Social drinkers (girls)</span>“Girls, I&#x27;m sharing my little secret with you, because we look out for each other.”</li></ul>
+          <h4><x-t data-i18n="r5">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r6">Cena</x-t></th><th><x-t data-i18n="r7">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">Discovery</td><td>Walking to camera, product in hand.</td><td class="b-say">“A friend told me about it. It&#x27;s a Korean hangover shot. In Korea you take one before you go out, they sell them in every convenience store.”</td></tr><tr><td class="b-k">Taste test</td><td>Tears the pouch and drinks on camera. Real reaction.</td><td class="b-say">“Okay, it tastes like pear juice. I was expecting it to be gross and it&#x27;s not at all. Like a cocktail without the alcohol.”</td></tr><tr><td class="b-k">Ingredients</td><td>Close-up of the pouch.</td><td class="b-say">“There&#x27;s 15 Korean ingredients in here, like red ginseng, reishi and ginger. The ginger gives it a little kick.”</td></tr><tr><td class="b-k">Proof</td><td>Back to camera, relaxed.</td><td class="b-say">“You take the second one before bed. I had my friend&#x27;s birthday on Thursday, took both, and the next morning: clear head, no hangover.”</td></tr><tr><td class="b-k">Value</td><td>Holds up two pouches.</td><td class="b-say">“Two of them cost less than one cocktail, so it&#x27;s completely worth a try.”</td></tr><tr><td class="b-k">Habit</td><td>Drops a couple in her bag.</td><td class="b-say">“Leave a couple in your bag and every time you go out, you&#x27;ve got one. So that was my little secret, and now it&#x27;s yours.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“Take it tonight, thank it tomorrow.”</li><li>“Try it before your next night out and tell me I&#x27;m wrong.”</li><li>“Busy month of birthdays coming? Grab a box. Link&#x27;s below.”</li></ul>
+          <h4><x-t data-i18n="r8">Notas de produção</x-t></h4><ul class="s-list notes"><li>Film every hook and every CTA as its own clip.</li><li>No on-screen text: the movement of the camera is the visual hook.</li><li>Real reaction on the first sip, no retakes for a &#x27;better&#x27; face.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s2">
+        <summary>
+          <div class="s-top"><span class="s-n">02</span><span class="meta"><x-t data-i18n="r9">Shot anti-ressaca</x-t> · <x-t data-i18n="r10">Reino Unido · EN</x-t></span></div>
+          <h3>&quot;Story time&quot;</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r11">Fundadora · storytelling</x-t></span><span class="tag">40–60s</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">One founder to camera, pouch in hand, talking like she&#x27;s writing in her diary. Old photos cut in while she tells the story. Built on a founder-story format with 800K+ views on TikTok.</p>
+          <span class="s-open"><x-t data-i18n="r12">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Origin</span>“Who knew something we started in our kitchen would end up helping so many girls out there?”</li><li><span class="h-tag">Story time</span>“Story time: how my sister and I quit our jobs to start our own brand. It&#x27;s been a wild ride.”</li><li><span class="h-tag">Secret</span>“Girls, I have a secret for you. If you love a night out but want to feel great the next day, listen to this.”</li></ul>
+          <h4><x-t data-i18n="r13">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r14">Cena</x-t></th><th><x-t data-i18n="r15">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">The decision</td><td>To camera.</td><td class="b-say">“A couple of years ago I made a crazy decision. I quit my job and started this brand with my sister.”</td></tr><tr><td class="b-k">Roots</td><td>Childhood photos in Korea, a convenience store shelf.</td><td class="b-say">“In Korea we have K-beauty for the inside. You take a little shot before a night out. Here, we couldn&#x27;t find anything.”</td></tr><tr><td class="b-k">Kitchen</td><td>Photos of the kitchen and the first batches.</td><td class="b-say">“So we started making them at home, just for us. Until a friend said: &#x27;I would totally buy that.&#x27;”</td></tr><tr><td class="b-k">Purpose</td><td>To camera, warmer.</td><td class="b-say">“We always saw it as a girls&#x27; thing. Looking after each other on a night out, so you wake up feeling like yourself.”</td></tr><tr><td class="b-k">Product</td><td>Holds the pouch up, tears it, drinks it.</td><td class="b-say">“K-beauty, but for the inside. 15 ingredients in one little pouch. One before your first drink, one before bed.”</td></tr><tr><td class="b-k">Social proof</td><td>Photos of orders and customer posts.</td><td class="b-say">“Thousands of people have tried it, and so many tell us they wake up feeling fresh. That never gets old.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“Next time you go out, take one, and give one to your friend.”</li><li>“Link&#x27;s below.”</li><li>“No spoken CTA: link in the caption only.”</li></ul>
+          <h4><x-t data-i18n="r16">Notas de produção</x-t></h4><ul class="s-list notes"><li>Diary tone: intimate, not a pitch.</li><li>Photos carry the story; the founder carries the emotion.</li><li>Product appears only after the story has earned it.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s3">
+        <summary>
+          <div class="s-top"><span class="s-n">03</span><span class="meta"><x-t data-i18n="r17">Shot anti-ressaca</x-t> · <x-t data-i18n="r18">Reino Unido · EN</x-t></span></div>
+          <h3>&quot;What causes hangovers&quot;</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r19">Fundadoras · educativo</x-t></span><span class="tag">60–70s</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">Two founders, whiteboard explainer. One is the scientist (lab coat, marker), the other is the fun one (sofa, sunglasses, eye mask). Fast cuts, they cut each other off. Built on an explainer format with 2.2M views.</p>
+          <span class="s-open"><x-t data-i18n="r20">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Myth</span>“Water won&#x27;t fix your hangover. Here&#x27;s why. (&quot;Wait, what?&quot; from the sofa)”</li><li><span class="h-tag">Curiosity</span>“Ever wondered why alcohol makes you hungover? Let me explain. Stay till the end for what we take before every night out.”</li><li><span class="h-tag">Question</span>“Why do you get a hangover after a night of drinking? Let me explain, and I&#x27;ll show you what Koreans do about it.”</li></ul>
+          <h4><x-t data-i18n="r21">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r22">Cena</x-t></th><th><x-t data-i18n="r23">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">1. Water</td><td>Whiteboard, then the bathroom door.</td><td class="b-say">“Alcohol switches off the hormone that holds water in. Hello, headache. (&quot;Is this why I need a wee every five minutes?&quot;)”</td></tr><tr><td class="b-k">2. Liver</td><td>Whiteboard, cut to dancing.</td><td class="b-say">“Your liver turns alcohol into acetaldehyde. (&quot;Aceta-what?&quot;) It&#x27;s toxic, and it piles up if you drink faster.”</td></tr><tr><td class="b-k">3. Sleep</td><td>Bed, eye mask ripped off.</td><td class="b-say">“Nine hours of sleep, why do I feel dead? Alcohol knocks you out, then wrecks your deep sleep.”</td></tr><tr><td class="b-k">4. Stomach</td><td>Holding her belly.</td><td class="b-say">“It irritates your stomach and your blood sugar drops. (&quot;That&#x27;s why I want a kebab.&quot;) Exactly.”</td></tr><tr><td class="b-k">5. Body</td><td>Whiteboard.</td><td class="b-say">“Your immune system acts like you&#x27;re getting ill. That&#x27;s the achy, zombie bit.”</td></tr><tr><td class="b-k">Twist</td><td>Huge water jug, tapping the board.</td><td class="b-say">“Water fixes number one. These four? Nope.”</td></tr><tr><td class="b-k">Solution</td><td>One fast cut per ingredient.</td><td class="b-say">“So we packed the rest into one tiny shot: choline, vitamin C, selenium, B6, ginger, Korean pear, red ginseng, reishi.”</td></tr><tr><td class="b-k">Routine</td><td>Going-out outfit, then pyjamas.</td><td class="b-say">“One before your first drink. One before bed.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“Still drink your water. But take this too. Take it tonight, thank it tomorrow.”</li><li>“Check the link below.”</li></ul>
+          <h4><x-t data-i18n="r24">Notas de produção</x-t></h4><ul class="s-list notes"><li>Title box on screen the whole video: &quot;What causes hangovers... and why water isn&#x27;t enough&quot;.</li><li>Every beat is a different scene.</li><li>Contrast of characters drives retention.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s4">
+        <summary>
+          <div class="s-top"><span class="s-n">04</span><span class="meta"><x-t data-i18n="r25">Suplemento para cães</x-t> · <x-t data-i18n="r26">França · FR</x-t></span></div>
+          <h3>Itch + dental routine</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r27">UGC · lifestyle</x-t></span><span class="tag">45–50s</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">Lifestyle UGC with the dog in frame throughout. Mixes voiceover and talking to camera. Two products in one video, framed as two easy daily habits.</p>
+          <span class="s-open"><x-t data-i18n="r28">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Pain point</span>“My dog was scratching non-stop, and nothing I tried at home seemed to help.”</li><li><span class="h-tag">Reframe</span>“What if your dog&#x27;s constant itching isn&#x27;t really about the skin?”</li><li><span class="h-tag">Personal</span>“A few weeks ago my dog couldn&#x27;t stop scratching. Our routine looks pretty different now.”</li></ul>
+          <h4><x-t data-i18n="r29">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r30">Cena</x-t></th><th><x-t data-i18n="r31">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">0–5s</td><td>At home, dog next to her. Natural everyday moment, no studio.</td><td class="b-say">“Hook.”</td></tr><tr><td class="b-k">5–12s</td><td>B-roll: dog scratching, then being calmed.</td><td class="b-say">“I finally understood that a lot of the itching can start in the gut, not just the skin.”</td></tr><tr><td class="b-k">12–20s</td><td>Shows the pack and mixes it into the food.</td><td class="b-say">“So I started giving her the supplement. I mix it into her food, and she takes it like a treat.”</td></tr><tr><td class="b-k">20–28s</td><td>Walk or play outside, dog calm and happy.</td><td class="b-say">“A few weeks into it, our days just feel lighter. She seems more like herself again.”</td></tr><tr><td class="b-k">28–36s</td><td>Second product, close-up of the dog taking it.</td><td class="b-say">“I also added their dental one to our routine. Same idea, she thinks it&#x27;s another treat.”</td></tr><tr><td class="b-k">36–44s</td><td>Relaxing on the couch together.</td><td class="b-say">“Two easy daily habits now, one for the itching, one for her teeth.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“If your dog goes through the same thing, give it a try. There&#x27;s a money-back guarantee, so it&#x27;s easy to test. Click the link to get started.”</li></ul>
+          <h4><x-t data-i18n="r32">Notas de produção</x-t></h4><ul class="s-list notes"><li>Written in English for review, filmed and subtitled in French.</li><li>No medical claims, no promised timeframes, never compare to prescription medication.</li><li>Creator edits the final cut and also delivers the raw clips.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s5">
+        <summary>
+          <div class="s-top"><span class="s-n">05</span><span class="meta"><x-t data-i18n="r33">Suplemento para cães</x-t> · <x-t data-i18n="r34">Espanha · ES</x-t></span></div>
+          <h3>&quot;Yeast, not allergies&quot;</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r35">UGC · problema e solução</x-t></span><span class="tag">~45s</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">Paw licking, scratching and ear infections aren&#x27;t just allergy signs: they can all point to yeast overgrowth, and the root is in the gut. The viewer already recognizes the symptom; the video puts a name to it.</p>
+          <span class="s-open"><x-t data-i18n="r36">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Reframe</span>“Your dog has yeast, not allergies. Let me explain why...”</li><li><span class="h-tag">Surprise</span>“Your dog doesn&#x27;t have allergies. They have excess yeast. And the problem comes from the gut.”</li><li><span class="h-tag">Regret</span>“I wish I&#x27;d known sooner that my dog had yeast, not allergies.”</li></ul>
+          <h4><x-t data-i18n="r37">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r38">Cena</x-t></th><th><x-t data-i18n="r39">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">Problem</td><td>Close-ups: paw licking, scratching, irritated ears.</td><td class="b-say">“Paw licking. Constant scratching. Those annoying ear infections that always come back.”</td></tr><tr><td class="b-k">Experience</td><td>Things that didn&#x27;t work: shampoos, special food, sprays.</td><td class="b-say">“I tried everything for about six months: special food, supplements, you name it.”</td></tr><tr><td class="b-k">Frustration</td><td>Dog scratching again.</td><td class="b-say">“It would get better for a few days... and then right back to square one.”</td></tr><tr><td class="b-k">Confession</td><td>Straight to camera, like telling a friend.</td><td class="b-say">“Then I realized the problem wasn&#x27;t in the skin. It was in the gut. Treating the skin wasn&#x27;t solving it.”</td></tr><tr><td class="b-k">Solution</td><td>Product in hand, dog on screen.</td><td class="b-say">“That&#x27;s when I found this probiotic and started giving it to them.”</td></tr><tr><td class="b-k">Result</td><td>Happy, playful dog at home or in the park.</td><td class="b-say">“In about three weeks they stopped scratching. They&#x27;re finally back to their old self.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“If this sounds like your dog, don&#x27;t just treat the symptoms. Take care of their gut too. Click &quot;Shop now&quot; below.”</li></ul>
+          <h4><x-t data-i18n="r40">Notas de produção</x-t></h4><ul class="s-list notes"><li>A guide, not a straitjacket: the creator brings their own style.</li><li>Never show prescription medication brands.</li><li>Filmed in Spanish, subtitled by the agency.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s6">
+        <summary>
+          <div class="s-top"><span class="s-n">06</span><span class="meta"><x-t data-i18n="r41">Shapewear</x-t> · <x-t data-i18n="r42">Holanda · NL</x-t></span></div>
+          <h3>Body shaper short</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r43">UGC · antes e depois</x-t></span><span class="tag">~40s</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">Shot-by-shot script built around a before-and-after (front and side). Speaks to women who still have a little tummy after pregnancy and want to feel confident in their clothes again.</p>
+          <span class="s-open"><x-t data-i18n="r44">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Relatable</span>“No matter how healthy I eat or how often I work out... that little tummy is always a thing for me.”</li><li><span class="h-tag">Effort</span>“I did everything, exercise, healthy eating, but my tummy just would not go... until I tried this.”</li><li><span class="h-tag">Objection</span>“I always thought shapewear was uncomfortable... until this one changed my whole look and my confidence.”</li></ul>
+          <h4><x-t data-i18n="r45">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r46">Cena</x-t></th><th><x-t data-i18n="r47">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">Mirror</td><td>Looks at her tummy, lifts the shirt slightly.</td><td class="b-say">“Hook (to camera).”</td></tr><tr><td class="b-k">Insecurity</td><td>Close-up, straightening clothes that don&#x27;t sit well.</td><td class="b-say">“After my pregnancies I still have a bit of a tummy. I just want to feel confident in my clothes again.”</td></tr><tr><td class="b-k">Reveal</td><td>Clear product reveal.</td><td class="b-say">“Then I discovered this body shaper short.”</td></tr><tr><td class="b-k">Before / after</td><td>Same pose, angle and distance, without then with.</td><td class="b-say">“Instantly a smaller waist and a slimmer tummy... who would have thought?”</td></tr><tr><td class="b-k">Details</td><td>Material close-up, then the zip closing.</td><td class="b-say">“It stays comfortable all day, and you don&#x27;t see it under your clothes.”</td></tr><tr><td class="b-k">Confidence</td><td>Turns in a tight outfit.</td><td class="b-say">“For the first time in a long while I feel confident in tight clothing again.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“Want to feel confident in your clothes again? Order yours now. This short and selected items are on sale. Thank me later.”</li></ul>
+          <h4><x-t data-i18n="r48">Notas de produção</x-t></h4><ul class="s-list notes"><li>Before and after from the exact same pose, natural daylight, head to mid-thigh.</li><li>Bold white subtitles with dark outline, one or two short lines, readable for older viewers.</li><li>Written in English for review, filmed in Dutch.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s7">
+        <summary>
+          <div class="s-top"><span class="s-n">07</span><span class="meta"><x-t data-i18n="r49">Bebida diária all-in-one</x-t> · <x-t data-i18n="r50">Europa · EN</x-t></span></div>
+          <h3>&quot;I have forty seconds&quot;</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r51">UGC · depoimento</x-t></span><span class="tag">1:10–1:30</span><span class="tag">3 hooks</span></div>
+          <p class="s-angle">Not a morning-routine video, the opposite. A creator whose days never repeat gave up on routines and kept one step, because it takes forty seconds and travels. Low promise, high honesty.</p>
+          <span class="s-open"><x-t data-i18n="r52">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Confession</span>“I tried to have a wellness routine for about six years. I don&#x27;t have one. What I have is forty seconds.”</li><li><span class="h-tag">Contrast</span>“Every routine video assumes you wake up in the same place every day. That&#x27;s not my life.”</li><li><span class="h-tag">Survivor</span>“I stopped trying to build a routine and kept one single step. It&#x27;s the only thing that survived.”</li></ul>
+          <h4><x-t data-i18n="r53">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r54">Cena</x-t></th><th><x-t data-i18n="r55">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">Honest bit</td><td>To camera, half a laugh.</td><td class="b-say">“I&#x27;ve watched a thousand morning routine videos. Eleven steps. Six jars. That person clearly wakes up in the same house every day.”</td></tr><tr><td class="b-k">My days</td><td>Fast cuts: timeline on laptop, camera bag, cold coffee, half-packed suitcase.</td><td class="b-say">“Monday I&#x27;m in the edit until midnight. Tuesday I&#x27;m on a shoot. Wednesday I&#x27;m somewhere with no kitchen.”</td></tr><tr><td class="b-k">What I tried</td><td>Opens the cupboard, half-used tubs.</td><td class="b-say">“I bought the greens, the magnesium, the collagen. I&#x27;d last nine days, then travel, and it collapsed.”</td></tr><tr><td class="b-k">The turn</td><td>Sits down, slower.</td><td class="b-say">“The problem was never discipline. It was the number of steps.”</td></tr><tr><td class="b-k">The product</td><td>Tub lands on the counter.</td><td class="b-say">“One scoop, once a day, and it replaced the whole shelf. It&#x27;s the only thing simple enough that I actually do it.”</td></tr><tr><td class="b-k">Forty seconds</td><td>One unbroken take: scoop, water, stir, drink.</td><td class="b-say">“That&#x27;s the routine. It fits in a hotel room and on a day with nine hours of timeline ahead.”</td></tr><tr><td class="b-k">My test</td><td>Relaxed, understated.</td><td class="b-say">“The afternoon dip I used to fix with a third coffee is just less of a thing. Small claim, and I&#x27;m keeping it small.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“If your life doesn&#x27;t fit an eleven-step routine either, take a look. Free shipping and a 30-day guarantee, so you can just try it.”</li></ul>
+          <h4><x-t data-i18n="r56">Notas de produção</x-t></h4><ul class="s-list notes"><li>The decisive shot is the unbroken 40-second take: no jump cuts.</li><li>Mess stays in frame: it is the evidence.</li><li>Only confirmed claims: no disease, anti-ageing or weight language; real usage timeline only.</li></ul>
+        </div>
+      </details>
+      <details class="script reveal" id="s8">
+        <summary>
+          <div class="s-top"><span class="s-n">08</span><span class="meta"><x-t data-i18n="r57">Bebida diária all-in-one</x-t> · <x-t data-i18n="r58">Europa · EN</x-t></span></div>
+          <h3>&quot;Three myths&quot;</h3>
+          <div class="s-tags"><span class="tag"><x-t data-i18n="r59">UGC · quebra de mitos</x-t></span><span class="tag">~40s</span><span class="tag">2 hooks</span></div>
+          <p class="s-angle">Creator on camera busting three myths about greens powders and all-in-one drinks, with B-roll cutaways. Calm pacing, ends drinking it on camera.</p>
+          <span class="s-open"><x-t data-i18n="r60">Ver roteiro</x-t></span>
+        </summary>
+        <div class="s-body">
+          <h4>Hooks</h4><ul class="s-hooks"><li><span class="h-tag">Myths</span>“Three myths about all-in-one drinks, until you see the science behind this one.”</li><li><span class="h-tag">Category</span>“Three myths about greens powders, until you see the science behind this one.”</li></ul>
+          <h4><x-t data-i18n="r61">Roteiro</x-t></h4>
+          <div class="table-scroll"><table class="s-table"><thead><tr><th>Beat</th><th><x-t data-i18n="r62">Cena</x-t></th><th><x-t data-i18n="r63">Fala</x-t></th></tr></thead><tbody><tr><td class="b-k">0–4s</td><td>Holds the pouch up to the lens, daylight.</td><td class="b-say">“Hook.”</td></tr><tr><td class="b-k">Myth 1</td><td>Points to the printed doses, label close-up.</td><td class="b-say">“Every all-in-one is the same? Nope. Every dose is printed on the pack. You don&#x27;t hope it&#x27;s enough, you can see it.”</td></tr><tr><td class="b-k">Myth 2</td><td>Ingredient close-ups, scoop levelled off.</td><td class="b-say">“Every ingredient is backed by science? Not really, a lot just fill the scoop. These were picked straight from the studies.”</td></tr><tr><td class="b-k">Myth 3</td><td>Scoops, shakes, sips, reacts.</td><td class="b-say">“More ingredients is better? A scoop is twelve grams; creatine alone takes three. Cram in forty and none work, so it stops at 24.”</td></tr><tr><td class="b-k">Close</td><td>Finished drink up, smile.</td><td class="b-say">“€1.63 a day. That&#x27;s the whole thing.”</td></tr></tbody></table></div>
+          <h4>CTA</h4><ul class="s-list"><li>“Don&#x27;t fall for the myths. Try it risk-free today, click the link.”</li></ul>
+          <h4><x-t data-i18n="r64">Notas de produção</x-t></h4><ul class="s-list notes"><li>Short spoken beats, one thought at a time.</li><li>Exact figures from the brief only, no rounding.</li><li>B-roll cuts away but never replaces the creator.</li></ul>
+        </div>
+      </details>
+      </div>
+    </section>
+  </main>
+  <footer class="pagefoot"><div class="container"><span>© 2026 Nicollas Bento</span><span class="meta">UGC &amp; Creator Marketing</span></div></footer>
+  <script>
+    var I18N_EN = {"r1": "Hangover shot", "r2": "UK · EN", "r3": "UGC · discovery", "r4": "View script", "r5": "Script", "r6": "Visual", "r7": "Line", "r8": "Production notes", "r9": "Hangover shot", "r10": "UK · EN", "r11": "Founder · storytelling", "r12": "View script", "r13": "Script", "r14": "Visual", "r15": "Line", "r16": "Production notes", "r17": "Hangover shot", "r18": "UK · EN", "r19": "Founders · educational", "r20": "View script", "r21": "Script", "r22": "Visual", "r23": "Line", "r24": "Production notes", "r25": "Dog supplement", "r26": "France · FR", "r27": "UGC · lifestyle", "r28": "View script", "r29": "Script", "r30": "Visual", "r31": "Line", "r32": "Production notes", "r33": "Dog supplement", "r34": "Spain · ES", "r35": "UGC · problem-solution", "r36": "View script", "r37": "Script", "r38": "Visual", "r39": "Line", "r40": "Production notes", "r41": "Shapewear", "r42": "Netherlands · NL", "r43": "UGC · before &amp; after", "r44": "View script", "r45": "Script", "r46": "Visual", "r47": "Line", "r48": "Production notes", "r49": "All-in-one daily drink", "r50": "Europe · EN", "r51": "UGC · testimonial", "r52": "View script", "r53": "Script", "r54": "Visual", "r55": "Line", "r56": "Production notes", "r57": "All-in-one daily drink", "r58": "Europe · EN", "r59": "UGC · myth-busting", "r60": "View script", "r61": "Script", "r62": "Visual", "r63": "Line", "r64": "Production notes", "r65": "← Back to portfolio", "r66": "Contact", "r67": "Proof of work", "r68": "UGC <em>scripts</em>", "r69": "Eight scripts I wrote or adapted for paid UGC campaigns, each with testable hooks, a scene-by-scene script, CTAs and production notes. Brands and creators are omitted. Scripts are in English, the review language with clients; each video was filmed in the market’s language.", "r70": "8 scripts", "r71": "5 markets", "r72": "4 filming languages", "r73": "23 hooks", "r74": "Watch the final videos on Google Drive"};
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+    els.forEach(function (el) { el._pt = el.innerHTML; el._en = I18N_EN[el.getAttribute('data-i18n')]; });
+    function setLang(l, save) {
+      var en = l === 'en';
+      document.documentElement.lang = en ? 'en' : 'pt-BR';
+      document.title = en ? 'UGC scripts · Nicollas Bento' : 'Roteiros de UGC · Nicollas Bento';
+      els.forEach(function (el) { el.innerHTML = en ? el._en : el._pt; });
+      document.querySelectorAll('.lang-switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === (en ? 'en' : 'pt'))); });
+      if (save) { try { localStorage.setItem('lang', en ? 'en' : 'pt'); } catch (e) {} }
+    }
+    document.querySelectorAll('.lang-switch button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+    (function () {
+      var q = (location.search.match(/[?&]lang=(pt|en)/) || [])[1];
+      var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var nav = (navigator.language || 'pt').toLowerCase();
+      var l = q || saved || (nav.indexOf('pt') === 0 ? 'pt' : 'en');
+      if (l !== 'pt') setLang(l, false);
+    })();
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  </script>
+</body>
+</html>
