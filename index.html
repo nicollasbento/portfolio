@@ -237,6 +237,8 @@
     .insight p { font-size: 14.5px; color: var(--muted); }
     .insight .so { font-size: 14px; color: var(--fg); padding-top: 10px; border-top: 1px dashed var(--border); }
     .insight .so b { color: var(--accent); font-weight: 600; }
+    .insights-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1100px) { .insights-3 { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .insights { grid-template-columns: 1fr; } }
 
     /* System */
@@ -648,34 +650,28 @@
           </div>
         </div>
 
-        <!-- SUPOSIÇÃO: bloco "Por dentro de uma campanha" escrito com base em boas práticas de UGC para Meta Ads e no que já está no site (3 hooks, até 3 rodadas, checagem de lançamento). Critérios, ângulos e itens do checklist precisam ser confirmados pelo Nicollas. -->
+        <!-- SUPOSIÇÃO: bloco "Por dentro de uma campanha" escrito com base em boas práticas de UGC para Meta Ads e no que já está no site (3 hooks, até 3 rodadas, checagem de lançamento). Ângulos e itens do checklist precisam ser confirmados pelo Nicollas. -->
         <div style="margin-top: clamp(56px, 7vw, 88px);">
           <div class="section-head reveal" style="margin-bottom: 32px;">
             <p class="eyebrow">Por dentro de uma campanha</p>
-            <h2 style="font-size: clamp(32px, 3.8vw, 46px);">Do perfil do criador ao anúncio: <em>o que eu decido em cada passo</em>.</h2>
-            <p class="lead" style="margin-top: 16px;">Os números acima mostram o volume. Aqui está o critério por trás deles: o que faz um criador passar, o que vai num brief e o que um vídeo precisa ter antes de chegar ao cliente.</p>
+            <h2 style="font-size: clamp(32px, 3.8vw, 46px);">Do brief ao anúncio: <em>o que eu decido em cada passo</em>.</h2>
+            <p class="lead" style="margin-top: 16px;">Os números acima mostram o volume. Aqui está o critério por trás deles: o que vai num brief, o que um vídeo precisa ter antes de chegar ao cliente e como ele vira anúncio.</p>
           </div>
-          <div class="insights">
+          <div class="insights insights-3">
             <article class="insight reveal">
-              <span class="meta">01 · Seleção</span>
-              <h4>Escolho o criador pelo anúncio que ele vai gerar, não pelo número de seguidores.</h4>
-              <p>Na triagem olho o portfólio em vídeo: se a pessoa se parece com o cliente da marca, se fala com naturalidade para a câmera, se áudio e luz estão limpos e se ela já abre vídeos com um gancho nos primeiros segundos.</p>
-              <p class="so"><b>Por quê:</b> em UGC para anúncio, o criador é o rosto do criativo. Um perfil errado custa produto, cachê e uma semana de funil.</p>
-            </article>
-            <article class="insight reveal">
-              <span class="meta">02 · Brief e roteiro</span>
+              <span class="meta">01 · Brief e roteiro</span>
               <h4>Um brief que já nasce pensado para teste no Meta Ads.</h4>
               <p>Cada brief traz a promessa principal do produto, a dor do público, o ângulo do vídeo (problema e solução, depoimento, unboxing, rotina, antes e depois), três hooks diferentes para a mesma base e a lista do que pode e do que não pode ser dito sobre o produto.</p>
               <p class="so"><b>Por quê:</b> três hooks sobre o mesmo corpo de vídeo dão ao time de mídia variações reais para testar, pelo custo de um único envio de produto.</p>
             </article>
             <article class="insight reveal">
-              <span class="meta">03 · Revisão</span>
+              <span class="meta">02 · Revisão</span>
               <h4>Nenhum vídeo chega ao cliente sem passar por um checklist.</h4>
               <p>Confiro se o hook prende nos primeiros segundos, se o produto aparece cedo e bem, se as falas respeitam o que a marca permite, se áudio e enquadramento vertical estão bons e se vieram todos os arquivos combinados: versões de hook, B-roll e arquivo sem legenda.</p>
               <p class="so"><b>Por quê:</b> o ajuste pedido por mim é rápido; o ajuste pedido pelo cliente atrasa a aprovação e desgasta a relação.</p>
             </article>
             <article class="insight reveal">
-              <span class="meta">04 · Cliente e lançamento</span>
+              <span class="meta">03 · Cliente e lançamento</span>
               <h4>Vídeo aprovado só conta quando está rodando.</h4>
               <p>Com o cliente, trabalho em lotes: criadores para aprovar, vídeos para revisar e, toda sexta, a lista de vídeos aprovados que ainda não viraram anúncio. Uso o desempenho dos anúncios que já estão no ar para orientar os próximos briefs.</p>
               <p class="so"><b>Por quê:</b> é nessa passagem que a maior parte do valor se perde, e é onde a HAVN se destaca, com 67% dos vídeos no ar.</p>
