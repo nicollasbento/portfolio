@@ -22,7 +22,8 @@ O objetivo é demonstrar não apenas resultados, mas também minha forma de pens
 
 ```text
 /
-├── portfolio-nicollas-bento.html   # página única: HTML, CSS, JS e imagens embutidas
+├── index.html      # página única: HTML, CSS, JS e imagens embutidas
+├── netlify.toml    # configuração de deploy automático na Netlify
 └── README.md
 ```
 
