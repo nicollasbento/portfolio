@@ -606,6 +606,13 @@
     .cases-rail .chip { white-space: nowrap; }
     .cases-rail .case-thumbs { width: 100%; }
     @media (max-width: 640px) { .cases-rail .case-visual { min-height: 220px; padding: 16px; } .cases-rail .case-visual, .cases-rail .case-thumbs { height: auto; } .cases-rail .case-thumbs { min-height: 220px; } }
+
+    /* --- v4.4: destaque de Prova de habilidade no menu --- */
+    .topnav nav a.nav-proof, .topnav:not(.scrolled) nav a.nav-proof { background: var(--accent); color: #fff; padding: 6px 12px; border-radius: 2px; margin: -6px 0; transition: background .3s var(--ease); }
+    .topnav nav a.nav-proof::after { display: none; }
+    .topnav nav a.nav-proof:hover { background: #0A0A0A; }
+    .topnav:not(.scrolled) nav a.nav-proof:hover { background: #fff; color: #0A0A0A; }
+    @media (max-width: 900px) { .topnav nav a.nav-proof { margin: 2px 0; padding: 6px 10px; order: -1; } }
   
     .sp-hero { padding: clamp(120px, 14vw, 160px) 0 clamp(40px, 5vw, 64px); }
     .sp-hero h1 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.05em; font-size: clamp(48px, 7vw, 96px); line-height: .95; margin: 8px 0 20px; }
