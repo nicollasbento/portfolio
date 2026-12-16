@@ -441,6 +441,14 @@
     .scripts-cta strong { font-size: 16px; font-weight: 600; }
     .scripts-cta .arrow { color: var(--accent); font-weight: 500; font-size: 14px; display: inline-flex; gap: 6px; }
     @media (max-width: 700px) { .scripts-cta { grid-template-columns: 1fr; gap: 8px; } }
+
+    .reels-note { color: var(--muted); font-size: 0.9rem; margin: -4px 0 12px; }
+    .reels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .reel-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-2); text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+    .reel-card:hover, .reel-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .reel-card strong { font-size: 1.05rem; }
+    .reel-mk { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .reel-go { font-size: 0.8rem; color: var(--accent); }
   </style>
 </head>
 <body>
@@ -722,7 +730,7 @@
             <h3><x-t data-i18n="k107">Programa de embaixadores no Brasil e nos EUA</x-t></h3>
             <p><x-t data-i18n="k108">314 Reels de 98 creators, 10,6 mi de views e uma comunidade de 412 membros.</x-t></p>
             <div class="case-tools"><span class="tag">Instagram Reels</span><span class="tag">WhatsApp</span><span class="tag"><x-t data-i18n="k109">Comunidade</x-t></span><span class="tag">PayPal</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k110">Ver case</x-t></span>
+            <span class="case-cta arrow"><x-t data-i18n="k110">Ver case e Reels</x-t></span>
           </div>
         </article>
 
@@ -938,7 +946,8 @@
       <div class="modal-block"><h3><x-t data-i18n="k194">Minha atuação</x-t></h3><ul id="modal-atuacao"></ul></div>
       <div class="modal-block" id="modal-ferramentas-block"><h3><x-t data-i18n="k195">Ferramentas</x-t></h3><div class="modal-tools" id="modal-ferramentas"></div></div>
       <div class="modal-block"><h3><x-t data-i18n="k196">Resultado</x-t></h3><p id="modal-resultado"></p></div>
-      <div class="modal-block" id="modal-aprendizado-block"><h3><x-t data-i18n="k197">Aprendizado</x-t></h3><p id="modal-aprendizado"></p></div>
+      <div class="modal-block" id="modal-reels-block"><h3><x-t data-i18n="k197">Reels em destaque</x-t></h3><p class="reels-note"><x-t data-i18n="k198">Exemplos publicados por embaixadores. Abrem no Instagram.</x-t></p><div class="reels-grid" id="modal-reels"></div></div>
+      <div class="modal-block" id="modal-aprendizado-block"><h3><x-t data-i18n="k199">Aprendizado</x-t></h3><p id="modal-aprendizado"></p></div>
     </div>
   </div>
 
@@ -1053,7 +1062,7 @@
 "k107": "Ambassador program in Brazil and the US",
 "k108": "314 Reels from 98 creators, 10.6M views and a 412-member community.",
 "k109": "Community",
-"k110": "View case",
+"k110": "View case and Reels",
 "k111": "Community and creators for the Dodge Royale launch",
 "k112": "Influencers and Discord community for the Brazil launch.",
 "k113": "Influencers",
@@ -1140,7 +1149,9 @@
 "k194": "My role",
 "k195": "Tools",
 "k196": "Result",
-"k197": "Takeaway"
+"k197": "Top Reels",
+"k198": "Examples posted by ambassadors. They open on Instagram.",
+"k199": "Takeaway"
 };
     var CASES = {
       pt: {
@@ -1360,6 +1371,11 @@
     var modal = $('case-modal');
     var lastFocus = null, currentCase = null;
     function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    var REELS = [
+      ['us', 'De7keeJvaD0', '1M+', '1 mi+'], ['us', 'DfxxWOMPtOt', '201k+', '201 mil+'], ['us', 'DggKFLZqwib', '37k', '37 mil'],
+      ['us', 'DgMa4OIyPLZ', '22k', '22 mil'], ['us', 'DgrEQvQtsnX', '22k', '22 mil'], ['us', 'Df-5tJWgaSi', '21k', '21 mil'], ['us', 'DgmAAwdTq8W', '15k', '15 mil'],
+      ['br', 'Dg03d4eSa_I', '104k+', '104 mil+'], ['br', 'Dgxf-glRbvq', '57k+', '57 mil+'], ['br', 'DgqaRYhhyf_', '54k+', '54 mil+'], ['br', 'Dga0kwpp8bp', '22k+', '22 mil+']
+    ];
     function openCase(key, keepFocus) {
       var d = CASES[LANG][key]; if (!d) return;
       currentCase = key;
@@ -1378,6 +1394,15 @@
       var fb = $('modal-ferramentas-block');
       if (d.ferramentas && d.ferramentas.length) { fb.style.display = ''; $('modal-ferramentas').innerHTML = d.ferramentas.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(''); } else { fb.style.display = 'none'; }
       $('modal-resultado').textContent = d.resultado;
+      var rb = $('modal-reels-block');
+      if (key === 'scrl') {
+        rb.style.display = '';
+        $('modal-reels').innerHTML = REELS.map(function (r) {
+          var mk = LANG === 'en' ? (r[0] === 'us' ? 'US' : 'Brazil') : (r[0] === 'us' ? 'EUA' : 'Brasil');
+          var v = LANG === 'en' ? r[2] + ' views' : r[3] + ' views';
+          return '<a class="reel-card" href="https://www.instagram.com/reel/' + r[1] + '/" target="_blank" rel="noopener noreferrer"><span class="reel-mk">' + mk + '</span><strong>' + v + '</strong><span class="reel-go">Instagram ↗</span></a>';
+        }).join('');
+      } else { rb.style.display = 'none'; }
       var ab = $('modal-aprendizado-block');
       if (d.aprendizado) { ab.style.display = ''; $('modal-aprendizado').textContent = d.aprendizado; } else { ab.style.display = 'none'; }
       if (!keepFocus) {
