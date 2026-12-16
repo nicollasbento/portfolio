@@ -633,6 +633,90 @@
     /* --- v4.5: nome no hero --- */
     .hero h1 { margin-top: 0; }
     .hero h1 em { font-size: 0.84em; font-weight: 700; letter-spacing: -0.055em; }
+
+    /* --- v4.6: espaçamento no celular --- */
+    @media (max-width: 640px) {
+      :root { --gutter: 20px; }
+      html { scroll-padding-top: 112px; }
+      body { font-size: 15.5px; }
+      .section { padding-block: 56px; }
+      .section-tight { padding-block: 36px; }
+      .section-head { gap: 12px; margin-bottom: 28px; }
+      h2, .h2 { font-size: clamp(32px, 9.2vw, 40px); }
+      .lead { font-size: 16px; }
+      .eyebrow { margin-bottom: 12px; }
+
+      /* Menu: logo, idioma e contato numa linha só */
+      .topnav-inner { padding-block: 10px 6px; column-gap: 10px; row-gap: 4px; }
+      .logo { font-size: 18px; }
+      .nav-right { gap: 8px; margin-left: auto; }
+      .lang-switch button { padding: 4px 8px; font-size: 12px; }
+      .nav-right .btn-sm { min-height: 34px; padding: 6px 12px; font-size: 12.5px; }
+      .topnav nav a { font-size: 12.5px; }
+
+      /* Hero */
+      .hero { padding-top: 116px; padding-bottom: 48px; }
+      .hero-grid { gap: 28px; }
+      .hero h1 { font-size: clamp(52px, 15vw, 64px); margin: 0 0 16px; }
+      .hero-role { font-size: 17px; margin-bottom: 12px; }
+      .hero .lead { margin-bottom: 24px; }
+      .hero-cta .btn { flex: 1 1 auto; }
+      .hero-photo { max-width: none; aspect-ratio: 1 / 1; }
+      .hero-photo img { object-position: center 30%; }
+      .kpi-strip { margin-top: 32px; }
+      .kpi { padding: 18px 14px 18px 0; }
+      .kpi + .kpi { padding-left: 14px; }
+      .kpi:nth-child(3) { padding-left: 0; }
+      .kpi-num { font-size: 36px; }
+
+      .brands { gap: 18px; }
+      .brand-row { gap: 8px; }
+
+      /* Trajetória */
+      .jstep { padding-bottom: 24px; gap: 6px; }
+      .jstep:last-child { padding-bottom: 0; }
+
+      /* NOVA */
+      .nova-head { margin-bottom: 28px; gap: 24px; }
+      .role-card { padding: 20px; }
+      .panel { padding: 20px; }
+      .panel-head { margin-bottom: 18px; }
+      .panel-grid { gap: 14px; }
+      .f-row { padding: 4px 0; }
+      .rate { padding: 14px 0; }
+      .rate-num { font-size: 34px; }
+      .scripts-cta { padding: 18px 20px; margin-top: 20px; }
+
+      /* Cases */
+      .rail-ctrl { margin-bottom: 14px; }
+      .cases-rail { gap: 12px; }
+      .cases-rail > .case-row { flex-basis: 88%; padding: 12px 12px 20px; gap: 16px; }
+      .cases-rail .case-body { padding: 0 4px; }
+
+      /* Competências */
+      .skills { gap: 10px; }
+      .skill { padding: 18px; }
+      .skill.feature { gap: 12px; }
+
+      /* Experiência */
+      .exp-grid { gap: 8px; }
+      .exp-trigger { padding: 16px 0; }
+      .exp-company { font-size: 18px; }
+      .exp-panel { padding-bottom: 20px; }
+
+      /* Sobre e Contato */
+      .about-grid { gap: 28px; }
+      .photo-frame { max-width: none; aspect-ratio: 1 / 1; }
+      .facts { margin-top: 24px; gap: 10px; }
+      .fact { padding: 14px 16px; }
+      .contact h2 { font-size: clamp(40px, 12vw, 52px); }
+      .contact-links { margin-top: 32px; gap: 10px; }
+      .contact-card { padding: 16px 18px; }
+      .status { margin-top: 18px; }
+      .pagefoot { padding-block: 28px; }
+      .modal-panel { padding: 22px 18px; }
+    }
+    @media (max-width: 900px) { .topnav nav a.nav-proof, .topnav:not(.scrolled) nav a.nav-proof { margin: 2px 0; padding: 6px 10px; } }
   </style>
 </head>
 <body>
