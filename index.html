@@ -586,6 +586,42 @@
       .topnav nav a { padding: 8px 0; }
       .topnav nav a::after { bottom: 2px; }
     }
+
+    /* --- v4.3: cases em carrossel horizontal --- */
+    #cases .section-head { margin-bottom: 20px; }
+    .rail-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 18px; }
+    .rail-hint { margin-right: auto; font-size: 13px; color: var(--muted); }
+    .rail-count { font-size: 14px; color: var(--muted); min-width: 52px; text-align: right; }
+    .rail-count b { color: var(--fg); font-weight: 600; }
+    .rail-btn { width: 42px; height: 42px; border-radius: 2px; border: 1px solid var(--fg); display: grid; place-items: center; color: var(--fg); transition: background .3s var(--ease), color .3s var(--ease), opacity .2s; }
+    .rail-btn:hover:not(:disabled) { background: var(--fg); color: #fff; }
+    .rail-btn:disabled { opacity: .25; cursor: default; }
+    .cases-rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 2px 8px; margin: -2px -2px 0; }
+    .cases-rail::-webkit-scrollbar { display: none; }
+    .cases-rail:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .cases-rail > .case-row { flex: 0 0 min(430px, 84%); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-start; gap: 22px; padding: 16px 16px 24px; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); transition: border-color .3s var(--ease), transform .5s var(--ease); }
+    .cases-rail > .case-row:first-of-type { padding-top: 16px; }
+    .cases-rail > .case-row:hover { border-color: var(--fg); }
+    .cases-rail > .case-featured { background: var(--bg); }
+    .cases-rail .case-visual { aspect-ratio: auto; height: 260px; padding: 20px; }
+    .cases-rail .cv-grid div strong { font-size: clamp(28px, 2.6vw, 36px); }
+    .cases-rail .case-thumbs { height: 260px; padding: 14px; align-items: center; }
+    .cases-rail .case-thumbs img { max-height: 230px; }
+    .cases-rail .case-body { padding: 0 6px; gap: 10px; flex: 1; align-content: start; }
+    .cases-rail .case-body h3 { font-size: clamp(22px, 2.2vw, 28px); }
+    .cases-rail .case-body p { font-size: 14.5px; }
+    .cases-rail .case-cta { margin-top: auto; }
+    @media (max-width: 640px) {
+      .rail-hint { display: none; }
+      .rail-btn { width: 38px; height: 38px; }
+      .cases-rail .case-visual, .cases-rail .case-thumbs { height: 220px; }
+      .cases-rail .case-thumbs img { max-height: 190px; }
+    }
+    .cases-rail .case-visual { width: 100%; height: auto; min-height: 260px; align-content: space-between; gap: 18px; }
+    .cases-rail .cv-top { flex-wrap: wrap; gap: 8px; }
+    .cases-rail .chip { white-space: nowrap; }
+    .cases-rail .case-thumbs { width: 100%; }
+    @media (max-width: 640px) { .cases-rail .case-visual { min-height: 220px; padding: 16px; } .cases-rail .case-visual, .cases-rail .case-thumbs { height: auto; } .cases-rail .case-thumbs { min-height: 220px; } }
   </style>
 </head>
 <body>
@@ -833,71 +869,78 @@
           
         </div>
 
-        <article class="case-row case-featured reveal">
+        <div class="rail-ctrl" aria-hidden="false">
+          <span class="rail-hint"><x-t data-i18n="k90">Arraste ou use as setas</x-t></span>
+          <span class="rail-count num" aria-live="polite"><b id="rail-i">1</b> / <span id="rail-n">7</span></span>
+          <button type="button" class="rail-btn" id="rail-prev" aria-label="Case anterior" data-en-aria-label="Previous case"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="rail-btn" id="rail-next" aria-label="Próximo case" data-en-aria-label="Next case"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="cases-rail reveal" id="cases-rail" tabindex="0" role="region" aria-label="Cases, role para o lado" data-en-aria-label="Cases, scroll sideways">
+        <article class="case-row case-featured">
           <div class="case-visual" aria-hidden="true">
-            <div class="cv-top"><span class="cv-brand"><img class="brand-logo sm" src="img/nova-logo.webp" alt="NOVA" width="40" height="40"><span class="chip"><span class="dot"></span>NOVA · UGC</span></span><span class="meta"><x-t data-i18n="k90">10 marcas</x-t></span></div>
+            <div class="cv-top"><span class="cv-brand"><img class="brand-logo sm" src="img/nova-logo.webp" alt="NOVA" width="40" height="40"><span class="chip"><span class="dot"></span>NOVA · UGC</span></span><span class="meta"><x-t data-i18n="k91">10 marcas</x-t></span></div>
             <div class="cv-grid">
-              <div><strong class="num"><x-t data-i18n="k91">10.254</x-t></strong><span><x-t data-i18n="k92">candidaturas</x-t></span></div>
-              <div><strong class="num">964</strong><span><x-t data-i18n="k93">criadores aprovados</x-t></span></div>
-              <div><strong class="num"><x-t data-i18n="k94">1.333</x-t></strong><span><x-t data-i18n="k95">vídeos produzidos</x-t></span></div>
-              <div><strong class="num">383</strong><span><x-t data-i18n="k96">anúncios no ar</x-t></span></div>
+              <div><strong class="num"><x-t data-i18n="k92">10.254</x-t></strong><span><x-t data-i18n="k93">candidaturas</x-t></span></div>
+              <div><strong class="num">964</strong><span><x-t data-i18n="k94">criadores aprovados</x-t></span></div>
+              <div><strong class="num"><x-t data-i18n="k95">1.333</x-t></strong><span><x-t data-i18n="k96">vídeos produzidos</x-t></span></div>
+              <div><strong class="num">383</strong><span><x-t data-i18n="k97">anúncios no ar</x-t></span></div>
             </div>
           </div>
           <div class="case-body" data-case="nova" role="button" tabindex="0">
             <span class="meta">NOVA · UGC Campaign Manager</span>
-            <h3><x-t data-i18n="k97">UGC para anúncios de 10 marcas DTC</x-t></h3>
-            <p><x-t data-i18n="k98">964 creators aprovados e 383 anúncios no ar. Na HAVN, 69% dos vídeos viraram anúncio.</x-t></p>
+            <h3><x-t data-i18n="k98">UGC para anúncios de 10 marcas DTC</x-t></h3>
+            <p><x-t data-i18n="k99">964 creators aprovados e 383 anúncios no ar. Na HAVN, 69% dos vídeos viraram anúncio.</x-t></p>
             <div class="case-tools"><span class="tag">Meta Ads</span><span class="tag">Google Sheets</span><span class="tag">ClickUp</span><span class="tag">Claude</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k99">Ver case</x-t></span>
+            <span class="case-cta arrow"><x-t data-i18n="k100">Ver case</x-t></span>
           </div>
         </article>
 
-        <article class="case-row reveal">
+        <article class="case-row">
           <div class="case-visual alt" aria-hidden="true">
-            <div class="cv-top"><span class="cv-brand"><img class="brand-logo sm" src="img/scrl-logo.webp" alt="SCRL" width="40" height="40"><span class="chip"><span class="dot"></span>SCRL · <x-t data-i18n="k100">via NOVA</x-t></span></span><span class="meta"><x-t data-i18n="k101">BR e EUA</x-t></span></div>
+            <div class="cv-top"><span class="cv-brand"><img class="brand-logo sm" src="img/scrl-logo.webp" alt="SCRL" width="40" height="40"><span class="chip"><span class="dot"></span>SCRL · <x-t data-i18n="k101">via NOVA</x-t></span></span><span class="meta"><x-t data-i18n="k102">BR e EUA</x-t></span></div>
             <div class="cv-grid">
-              <div><strong class="num"><x-t data-i18n="k102">10,6 mi</x-t></strong><span><x-t data-i18n="k103">views no Instagram</x-t></span></div>
-              <div><strong class="num">314</strong><span><x-t data-i18n="k104">Reels publicados</x-t></span></div>
+              <div><strong class="num"><x-t data-i18n="k103">10,6 mi</x-t></strong><span><x-t data-i18n="k104">views no Instagram</x-t></span></div>
+              <div><strong class="num">314</strong><span><x-t data-i18n="k105">Reels publicados</x-t></span></div>
               <div><strong class="num">98</strong><span>creators</span></div>
-              <div><strong class="num">412</strong><span><x-t data-i18n="k105">membros na comunidade</x-t></span></div>
+              <div><strong class="num">412</strong><span><x-t data-i18n="k106">membros na comunidade</x-t></span></div>
             </div>
           </div>
           <div class="case-body" data-case="scrl" role="button" tabindex="0">
-            <span class="meta"><x-t data-i18n="k106">SCRL · app de edição de foto e vídeo</x-t></span>
-            <h3><x-t data-i18n="k107">Programa de embaixadores no Brasil e nos EUA</x-t></h3>
-            <p><x-t data-i18n="k108">314 Reels de 98 creators, 10,6 mi de views e uma comunidade de 412 membros.</x-t></p>
-            <div class="case-tools"><span class="tag">Instagram Reels</span><span class="tag">WhatsApp</span><span class="tag"><x-t data-i18n="k109">Comunidade</x-t></span><span class="tag">PayPal</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k110">Ver case e Reels</x-t></span>
+            <span class="meta"><x-t data-i18n="k107">SCRL · app de edição de foto e vídeo</x-t></span>
+            <h3><x-t data-i18n="k108">Programa de embaixadores no Brasil e nos EUA</x-t></h3>
+            <p><x-t data-i18n="k109">314 Reels de 98 creators, 10,6 mi de views e uma comunidade de 412 membros.</x-t></p>
+            <div class="case-tools"><span class="tag">Instagram Reels</span><span class="tag">WhatsApp</span><span class="tag"><x-t data-i18n="k110">Comunidade</x-t></span><span class="tag">PayPal</span></div>
+            <span class="case-cta arrow"><x-t data-i18n="k111">Ver case e Reels</x-t></span>
           </div>
         </article>
 
-        <article class="case-row reveal">
+        <article class="case-row">
           <div class="case-thumbs" data-case-open="elite" role="button" tabindex="-1">
             <img loading="lazy" decoding="async" src="img/krafton.webp" alt="Logo da Krafton, publisher de Dodge Royale" data-en-alt="Krafton logo, publisher of Dodge Royale">
           </div>
           <div class="case-body" data-case="elite" role="button" tabindex="0">
             <span class="meta">Elite Games / Krafton</span>
-            <h3><x-t data-i18n="k111">Comunidade e creators no lançamento de Dodge Royale</x-t></h3>
-            <p><x-t data-i18n="k112">Influenciadores e comunidade no Discord para o lançamento no Brasil.</x-t></p>
-            <div class="case-tools"><span class="tag">Discord</span><span class="tag"><x-t data-i18n="k113">Influenciadores</x-t></span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k114">Ver case</x-t></span>
+            <h3><x-t data-i18n="k112">Comunidade e creators no lançamento de Dodge Royale</x-t></h3>
+            <p><x-t data-i18n="k113">Influenciadores e comunidade no Discord para o lançamento no Brasil.</x-t></p>
+            <div class="case-tools"><span class="tag">Discord</span><span class="tag"><x-t data-i18n="k114">Influenciadores</x-t></span></div>
+            <span class="case-cta arrow"><x-t data-i18n="k115">Ver case</x-t></span>
           </div>
         </article>
 
-        <article class="case-row reveal">
+        <article class="case-row">
           <div class="case-thumbs" data-case-open="olx" role="button" tabindex="-1">
             <img loading="lazy" decoding="async" src="img/olx-tiktok.webp" alt="Vídeo da OLX no TikTok apresentado por Nicollas" data-en-alt="OLX TikTok video hosted by Nicollas">
           </div>
           <div class="case-body" data-case="olx" role="button" tabindex="0">
             <span class="meta">OLX</span>
-            <h3><x-t data-i18n="k115">Vídeos com milhões de visualizações</x-t></h3>
-            <p><x-t data-i18n="k116">Roteiro e apresentação no YouTube, TikTok e Instagram.</x-t></p>
+            <h3><x-t data-i18n="k116">Vídeos com milhões de visualizações</x-t></h3>
+            <p><x-t data-i18n="k117">Roteiro e apresentação no YouTube, TikTok e Instagram.</x-t></p>
             <div class="case-tools"><span class="tag">YouTube</span><span class="tag">TikTok</span><span class="tag">Instagram</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k117">Ver case</x-t></span>
+            <span class="case-cta arrow"><x-t data-i18n="k118">Ver case</x-t></span>
           </div>
         </article>
 
-        <article class="case-row reveal">
+        <article class="case-row">
           <div class="case-thumbs" data-case-open="mosaico" role="button" tabindex="-1">
             <img loading="lazy" decoding="async" src="img/buscape-celular.webp" alt="Matéria do Buscapé sobre o Galaxy Note 20 Ultra" data-en-alt="Buscapé article on the Galaxy Note 20 Ultra">
             <img loading="lazy" decoding="async" src="img/buscape-notebook.webp" alt="Matéria do Buscapé sobre o Samsung Book X30" data-en-alt="Buscapé article on the Samsung Book X30">
@@ -905,39 +948,40 @@
           </div>
           <div class="case-body" data-case="mosaico" role="button" tabindex="0">
             <span class="meta">Zoom &amp; Buscapé</span>
-            <h3><x-t data-i18n="k118">+32% no orgânico da categoria Tablets</x-t></h3>
-            <p><x-t data-i18n="k119">SEO, pauta editorial e otimização on-page.</x-t></p>
+            <h3><x-t data-i18n="k119">+32% no orgânico da categoria Tablets</x-t></h3>
+            <p><x-t data-i18n="k120">SEO, pauta editorial e otimização on-page.</x-t></p>
             <div class="case-tools"><span class="tag">Search Console</span><span class="tag">Semrush</span><span class="tag">Google Analytics</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k120">Ver case</x-t></span>
+            <span class="case-cta arrow"><x-t data-i18n="k121">Ver case</x-t></span>
           </div>
         </article>
 
-        <article class="case-row reveal">
+        <article class="case-row">
           <div class="case-thumbs" data-case-open="betaonline" role="button" tabindex="-1">
             <img loading="lazy" decoding="async" src="img/curso-beta-instagram.webp" alt="Perfil do Curso Beta no Instagram" data-en-alt="Curso Beta Instagram profile">
             <img loading="lazy" decoding="async" src="img/curso-beta-reels.webp" alt="Reels do Curso Beta" data-en-alt="Curso Beta Reels">
           </div>
           <div class="case-body" data-case="betaonline" role="button" tabindex="0">
             <span class="meta">Curso Beta</span>
-            <h3><x-t data-i18n="k121">Social e performance integrados</x-t></h3>
-            <p><x-t data-i18n="k122">Orgânico e Meta Ads juntos para gerar matrículas.</x-t></p>
+            <h3><x-t data-i18n="k122">Social e performance integrados</x-t></h3>
+            <p><x-t data-i18n="k123">Orgânico e Meta Ads juntos para gerar matrículas.</x-t></p>
             <div class="case-tools"><span class="tag">Meta Ads Manager</span><span class="tag">Business Suite</span><span class="tag">Looker Studio</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k123">Ver case</x-t></span>
+            <span class="case-cta arrow"><x-t data-i18n="k124">Ver case</x-t></span>
           </div>
         </article>
 
-        <article class="case-row reveal">
+        <article class="case-row">
           <div class="case-thumbs" data-case-open="alento" role="button" tabindex="-1">
             <img loading="lazy" decoding="async" src="img/alento-reels.webp" alt="Reels do Grupo Alento" data-en-alt="Grupo Alento Reels">
           </div>
           <div class="case-body" data-case="alento" role="button" tabindex="0">
             <span class="meta">Grupo Alento</span>
-            <h3><x-t data-i18n="k124">Presença digital das marcas do grupo</x-t></h3>
-            <p><x-t data-i18n="k125">Editorial, social e mídia paga para várias marcas.</x-t></p>
-            <div class="case-tools"><span class="tag"><x-t data-i18n="k126">Planejamento editorial</x-t></span><span class="tag">Social Media</span></div>
-            <span class="case-cta arrow"><x-t data-i18n="k127">Ver case</x-t></span>
+            <h3><x-t data-i18n="k125">Presença digital das marcas do grupo</x-t></h3>
+            <p><x-t data-i18n="k126">Editorial, social e mídia paga para várias marcas.</x-t></p>
+            <div class="case-tools"><span class="tag"><x-t data-i18n="k127">Planejamento editorial</x-t></span><span class="tag">Social Media</span></div>
+            <span class="case-cta arrow"><x-t data-i18n="k128">Ver case</x-t></span>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
@@ -945,22 +989,22 @@
     <section class="section divider" id="competencias">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><x-t data-i18n="k128">Competências</x-t></p>
-          <h2><x-t data-i18n="k129">Criativo e números, <em>no mesmo lugar</em>.</x-t></h2>
+          <p class="eyebrow"><x-t data-i18n="k129">Competências</x-t></p>
+          <h2><x-t data-i18n="k130">Criativo e números, <em>no mesmo lugar</em>.</x-t></h2>
         </div>
         <div class="skills">
           <div class="skill feature reveal">
-            <div><h3 class="h-sub">UGC &amp; Creators</h3><p><x-t data-i18n="k130">O centro do meu trabalho hoje.</x-t></p></div>
+            <div><h3 class="h-sub">UGC &amp; Creators</h3><p><x-t data-i18n="k131">O centro do meu trabalho hoje.</x-t></p></div>
             <div class="skill-list">
-              <span class="tag"><x-t data-i18n="k131">Gestão de campanhas UGC</x-t></span><span class="tag"><x-t data-i18n="k132">Seleção de criadores</x-t></span><span class="tag"><x-t data-i18n="k133">Negociação</x-t></span><span class="tag"><x-t data-i18n="k134">Briefs e roteiros</x-t></span><span class="tag"><x-t data-i18n="k135">Hooks para anúncios</x-t></span><span class="tag"><x-t data-i18n="k136">QA de criativos</x-t></span><span class="tag">Partnership Ads</span><span class="tag"><x-t data-i18n="k137">Programas de comissão</x-t></span><span class="tag"><x-t data-i18n="k138">Gestão de comunidade</x-t></span>
+              <span class="tag"><x-t data-i18n="k132">Gestão de campanhas UGC</x-t></span><span class="tag"><x-t data-i18n="k133">Seleção de criadores</x-t></span><span class="tag"><x-t data-i18n="k134">Negociação</x-t></span><span class="tag"><x-t data-i18n="k135">Briefs e roteiros</x-t></span><span class="tag"><x-t data-i18n="k136">Hooks para anúncios</x-t></span><span class="tag"><x-t data-i18n="k137">QA de criativos</x-t></span><span class="tag">Partnership Ads</span><span class="tag"><x-t data-i18n="k138">Programas de comissão</x-t></span><span class="tag"><x-t data-i18n="k139">Gestão de comunidade</x-t></span>
             </div>
           </div>
-          <div class="skill reveal"><h3 class="h-sub">Performance</h3><div class="skill-list"><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag"><x-t data-i18n="k139">Funil</x-t></span><span class="tag"><x-t data-i18n="k140">Testes A/B</x-t></span><span class="tag">Remarketing</span></div></div>
+          <div class="skill reveal"><h3 class="h-sub">Performance</h3><div class="skill-list"><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag"><x-t data-i18n="k140">Funil</x-t></span><span class="tag"><x-t data-i18n="k141">Testes A/B</x-t></span><span class="tag">Remarketing</span></div></div>
           <div class="skill reveal"><h3 class="h-sub">Analytics</h3><div class="skill-list"><span class="tag">GA4</span><span class="tag">Looker Studio</span><span class="tag">Google Sheets</span><span class="tag">KPIs</span><span class="tag">Dashboards</span></div></div>
-          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k141">IA e automação</x-t></h3><div class="skill-list"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">ChatGPT</span><span class="tag">Gemini</span><span class="tag"><x-t data-i18n="k142">Automação de processos</x-t></span></div></div>
+          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k142">IA e automação</x-t></h3><div class="skill-list"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">ChatGPT</span><span class="tag">Gemini</span><span class="tag"><x-t data-i18n="k143">Automação de processos</x-t></span></div></div>
           <div class="skill reveal"><h3 class="h-sub">SEO</h3><div class="skill-list"><span class="tag">Keyword Research</span><span class="tag">SEO On Page</span><span class="tag">Search Console</span><span class="tag">Semrush</span></div></div>
-          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k143">Conteúdo</x-t></h3><div class="skill-list"><span class="tag">Copywriting</span><span class="tag">UX Writing</span><span class="tag">Storytelling</span><span class="tag"><x-t data-i18n="k144">Roteiros</x-t></span><span class="tag"><x-t data-i18n="k145">Apresentação em vídeo</x-t></span></div></div>
-          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k146">Gestão</x-t></h3><div class="skill-list"><span class="tag">ClickUp</span><span class="tag">Slack</span><span class="tag"><x-t data-i18n="k147">Processos</x-t></span><span class="tag"><x-t data-i18n="k148">Treinamento de time</x-t></span></div></div>
+          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k144">Conteúdo</x-t></h3><div class="skill-list"><span class="tag">Copywriting</span><span class="tag">UX Writing</span><span class="tag">Storytelling</span><span class="tag"><x-t data-i18n="k145">Roteiros</x-t></span><span class="tag"><x-t data-i18n="k146">Apresentação em vídeo</x-t></span></div></div>
+          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k147">Gestão</x-t></h3><div class="skill-list"><span class="tag">ClickUp</span><span class="tag">Slack</span><span class="tag"><x-t data-i18n="k148">Processos</x-t></span><span class="tag"><x-t data-i18n="k149">Treinamento de time</x-t></span></div></div>
         </div>
       </div>
     </section>
@@ -969,56 +1013,56 @@
     <section class="section divider" id="experiencia">
       <div class="container exp-grid">
         <div class="exp-sticky reveal">
-          <p class="eyebrow"><x-t data-i18n="k149">Experiência</x-t></p>
-          <h2><x-t data-i18n="k150">10 anos em marcas de alto volume.</x-t></h2>
+          <p class="eyebrow"><x-t data-i18n="k150">Experiência</x-t></p>
+          <h2><x-t data-i18n="k151">10 anos em marcas de alto volume.</x-t></h2>
           
         </div>
         <div class="reveal">
           <div class="exp-item open">
             <button type="button" class="exp-trigger" aria-controls="exp-p1" aria-expanded="true">
               <span>
-                <span class="exp-company">NOVA <span class="exp-now"><x-t data-i18n="k151">Atual</x-t></span></span>
-                <span class="exp-meta">UGC Campaign Manager · <x-t data-i18n="k152">jul/2026 – atual · clientes EUA e Europa</x-t></span>
+                <span class="exp-company">NOVA <span class="exp-now"><x-t data-i18n="k152">Atual</x-t></span></span>
+                <span class="exp-meta">UGC Campaign Manager · <x-t data-i18n="k153">jul/2026 – atual · clientes EUA e Europa</x-t></span>
               </span>
               <span class="exp-chevron" aria-hidden="true">+</span>
             </button>
             <div class="exp-panel" id="exp-p1">
-              <p><x-t data-i18n="k153">Creators no Reino Unido, Espanha, Portugal, EUA e Brasil.</x-t></p>
+              <p><x-t data-i18n="k154">Creators no Reino Unido, Espanha, Portugal, EUA e Brasil.</x-t></p>
               <ul>
-                <li><x-t data-i18n="k154"><b>964 criadores</b> aprovados de 10.254 candidaturas (74,5% de aprovação das indicações).</x-t></li>
-                <li><x-t data-i18n="k155"><b>1.333 vídeos</b> produzidos e <b>383 anúncios</b> no ar; HAVN com 69% dos vídeos rodando.</x-t></li>
-                <li><x-t data-i18n="k156">Programa de embaixadores da <b>SCRL</b> no Brasil e nos EUA: <b>314 Reels</b> de 98 creators, <b>10,6 mi de views</b> e comunidade de 412 membros.</x-t></li>
-                <li><x-t data-i18n="k157">Programa Trybe de UGC por comissão com <b>955 criadores</b>.</x-t></li>
+                <li><x-t data-i18n="k155"><b>964 criadores</b> aprovados de 10.254 candidaturas (74,5% de aprovação das indicações).</x-t></li>
+                <li><x-t data-i18n="k156"><b>1.333 vídeos</b> produzidos e <b>383 anúncios</b> no ar; HAVN com 69% dos vídeos rodando.</x-t></li>
+                <li><x-t data-i18n="k157">Programa de embaixadores da <b>SCRL</b> no Brasil e nos EUA: <b>314 Reels</b> de 98 creators, <b>10,6 mi de views</b> e comunidade de 412 membros.</x-t></li>
+                <li><x-t data-i18n="k158">Programa Trybe de UGC por comissão com <b>955 criadores</b>.</x-t></li>
               </ul>
             </div>
           </div>
           <div class="exp-item">
             <button type="button" class="exp-trigger" aria-controls="exp-p2" aria-expanded="false"><span><span class="exp-company">Curso Beta</span><span class="exp-meta">Social Media · Performance · Meta Ads · <i class="cc">BR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p2"><ul><li><x-t data-i18n="k158">Gestão de redes e campanhas de Meta Ads.</x-t></li><li><x-t data-i18n="k159">Públicos, remarketing e testes A/B.</x-t></li></ul></div>
+            <div class="exp-panel" id="exp-p2"><ul><li><x-t data-i18n="k159">Gestão de redes e campanhas de Meta Ads.</x-t></li><li><x-t data-i18n="k160">Públicos, remarketing e testes A/B.</x-t></li></ul></div>
           </div>
           <div class="exp-item">
-            <button type="button" class="exp-trigger" aria-controls="exp-p3" aria-expanded="false"><span><span class="exp-company">MyBest</span><span class="exp-meta"><x-t data-i18n="k160">SEO · Conteúdo</x-t> · <i class="cc">JP</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p3"><ul><li><x-t data-i18n="k161">Keyword research, pautas e análise de concorrência.</x-t></li></ul></div>
+            <button type="button" class="exp-trigger" aria-controls="exp-p3" aria-expanded="false"><span><span class="exp-company">MyBest</span><span class="exp-meta"><x-t data-i18n="k161">SEO · Conteúdo</x-t> · <i class="cc">JP</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
+            <div class="exp-panel" id="exp-p3"><ul><li><x-t data-i18n="k162">Keyword research, pautas e análise de concorrência.</x-t></li></ul></div>
           </div>
           <div class="exp-item">
-            <button type="button" class="exp-trigger" aria-controls="exp-p4" aria-expanded="false"><span><span class="exp-company">Grupo Mosaico</span><span class="exp-meta"><x-t data-i18n="k162">SEO · Editorial · Zoom e Buscapé</x-t> · <i class="cc">BR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p4"><ul><li><x-t data-i18n="k163">Até <b>+32%</b> de tráfego orgânico na categoria Tablets.</x-t></li></ul></div>
+            <button type="button" class="exp-trigger" aria-controls="exp-p4" aria-expanded="false"><span><span class="exp-company">Grupo Mosaico</span><span class="exp-meta"><x-t data-i18n="k163">SEO · Editorial · Zoom e Buscapé</x-t> · <i class="cc">BR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
+            <div class="exp-panel" id="exp-p4"><ul><li><x-t data-i18n="k164">Até <b>+32%</b> de tráfego orgânico na categoria Tablets.</x-t></li></ul></div>
           </div>
           <div class="exp-item">
-            <button type="button" class="exp-trigger" aria-controls="exp-p5" aria-expanded="false"><span><span class="exp-company">ByteDance</span><span class="exp-meta"><x-t data-i18n="k164">Marketing · Conteúdo · Performance</x-t> · <i class="cc">CN</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p5"><ul><li><x-t data-i18n="k165">Estratégia de conteúdo e performance.</x-t></li><li><x-t data-i18n="k166">Análise de tendências e audiência.</x-t></li></ul></div>
+            <button type="button" class="exp-trigger" aria-controls="exp-p5" aria-expanded="false"><span><span class="exp-company">ByteDance</span><span class="exp-meta"><x-t data-i18n="k165">Marketing · Conteúdo · Performance</x-t> · <i class="cc">CN</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
+            <div class="exp-panel" id="exp-p5"><ul><li><x-t data-i18n="k166">Estratégia de conteúdo e performance.</x-t></li><li><x-t data-i18n="k167">Análise de tendências e audiência.</x-t></li></ul></div>
           </div>
           <div class="exp-item">
-            <button type="button" class="exp-trigger" aria-controls="exp-p6" aria-expanded="false"><span><span class="exp-company">OLX</span><span class="exp-meta"><x-t data-i18n="k167">Conteúdo · Campanhas · Vídeo</x-t> · <i class="cc">NL</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p6"><ul><li><x-t data-i18n="k168">Pesquisa, roteiro e apresentação para YouTube, Shorts, TikTok e Instagram, com milhões de visualizações.</x-t></li></ul></div>
+            <button type="button" class="exp-trigger" aria-controls="exp-p6" aria-expanded="false"><span><span class="exp-company">OLX</span><span class="exp-meta"><x-t data-i18n="k168">Conteúdo · Campanhas · Vídeo</x-t> · <i class="cc">NL</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
+            <div class="exp-panel" id="exp-p6"><ul><li><x-t data-i18n="k169">Pesquisa, roteiro e apresentação para YouTube, Shorts, TikTok e Instagram, com milhões de visualizações.</x-t></li></ul></div>
           </div>
           <div class="exp-item">
-            <button type="button" class="exp-trigger" aria-controls="exp-p7" aria-expanded="false"><span><span class="exp-company">Grupo Alento</span><span class="exp-meta"><x-t data-i18n="k169">Social · Mídia · Marcas</x-t> · <i class="cc">BR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p7"><ul><li><x-t data-i18n="k170">Planejamento editorial, redes sociais e mídia paga.</x-t></li></ul></div>
+            <button type="button" class="exp-trigger" aria-controls="exp-p7" aria-expanded="false"><span><span class="exp-company">Grupo Alento</span><span class="exp-meta"><x-t data-i18n="k170">Social · Mídia · Marcas</x-t> · <i class="cc">BR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
+            <div class="exp-panel" id="exp-p7"><ul><li><x-t data-i18n="k171">Planejamento editorial, redes sociais e mídia paga.</x-t></li></ul></div>
           </div>
           <div class="exp-item">
-            <button type="button" class="exp-trigger" aria-controls="exp-p8" aria-expanded="false"><span><span class="exp-company">Elite Games</span><span class="exp-meta"><x-t data-i18n="k171">Comunidade · Influenciadores · Krafton</x-t> · <i class="cc">KR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
-            <div class="exp-panel" id="exp-p8"><ul><li><x-t data-i18n="k172">Influenciadores e creators no lançamento de Dodge Royale no Brasil.</x-t></li><li><x-t data-i18n="k173">Gestão da comunidade no Discord.</x-t></li></ul></div>
+            <button type="button" class="exp-trigger" aria-controls="exp-p8" aria-expanded="false"><span><span class="exp-company">Elite Games</span><span class="exp-meta"><x-t data-i18n="k172">Comunidade · Influenciadores · Krafton</x-t> · <i class="cc">KR</i></span></span><span class="exp-chevron" aria-hidden="true">+</span></button>
+            <div class="exp-panel" id="exp-p8"><ul><li><x-t data-i18n="k173">Influenciadores e creators no lançamento de Dodge Royale no Brasil.</x-t></li><li><x-t data-i18n="k174">Gestão da comunidade no Discord.</x-t></li></ul></div>
           </div>
         </div>
       </div>
@@ -1029,14 +1073,14 @@
       <div class="container about-grid">
         <div class="photo-frame reveal"><img loading="lazy" decoding="async" src="img/sobre.webp" alt="Retrato de Nicollas Bento" data-en-alt="Portrait of Nicollas Bento" width="607" height="760"></div>
         <div class="reveal">
-          <p class="eyebrow"><x-t data-i18n="k174">Sobre</x-t></p>
-          <h2><x-t data-i18n="k175">Criatividade com <em>método</em>.</x-t></h2>
-                    <p class="lead" style="margin-top: 20px;"><x-t data-i18n="k176">Já estive na frente da câmera, já fui medido por tráfego, CPC e conversão e já construí comunidades. No UGC, junto as três coisas. Busco agências e empresas internacionais.</x-t></p>
+          <p class="eyebrow"><x-t data-i18n="k175">Sobre</x-t></p>
+          <h2><x-t data-i18n="k176">Criatividade com <em>método</em>.</x-t></h2>
+                    <p class="lead" style="margin-top: 20px;"><x-t data-i18n="k177">Já estive na frente da câmera, já fui medido por tráfego, CPC e conversão e já construí comunidades. No UGC, junto as três coisas. Busco agências e empresas internacionais.</x-t></p>
           <div class="facts">
-            <div class="fact"><span class="meta"><x-t data-i18n="k177">Idiomas</x-t></span><p><x-t data-i18n="k178">Português (nativo) · Inglês (profissional), idioma de trabalho com clientes e criadores.</x-t></p></div>
-            <div class="fact"><span class="meta"><x-t data-i18n="k179">Base</x-t></span><p><x-t data-i18n="k180">Rio de Janeiro, Brasil · remoto para clientes de qualquer fuso.</x-t></p></div>
-            <div class="fact"><span class="meta"><x-t data-i18n="k181">Formação</x-t></span><p><x-t data-i18n="k182">Defesa e Gestão Estratégica Internacional, UFRJ<br>MBA em Marketing e Redes Sociais</x-t></p></div>
-            <div class="fact"><span class="meta"><x-t data-i18n="k183">Estudos complementares</x-t></span><p><x-t data-i18n="k184">ESPM e Traction, com foco em UX Writing e growth.</x-t></p></div>
+            <div class="fact"><span class="meta"><x-t data-i18n="k178">Idiomas</x-t></span><p><x-t data-i18n="k179">Português (nativo) · Inglês (profissional), idioma de trabalho com clientes e criadores.</x-t></p></div>
+            <div class="fact"><span class="meta"><x-t data-i18n="k180">Base</x-t></span><p><x-t data-i18n="k181">Rio de Janeiro, Brasil · remoto para clientes de qualquer fuso.</x-t></p></div>
+            <div class="fact"><span class="meta"><x-t data-i18n="k182">Formação</x-t></span><p><x-t data-i18n="k183">Defesa e Gestão Estratégica Internacional, UFRJ<br>MBA em Marketing e Redes Sociais</x-t></p></div>
+            <div class="fact"><span class="meta"><x-t data-i18n="k184">Estudos complementares</x-t></span><p><x-t data-i18n="k185">ESPM e Traction, com foco em UX Writing e growth.</x-t></p></div>
           </div>
         </div>
       </div>
@@ -1046,12 +1090,12 @@
     <section class="section divider contact" id="contato">
       <div class="container" style="max-width: 920px;">
         <div class="reveal">
-          <p class="eyebrow" style="justify-content: center;"><x-t data-i18n="k185">Contato</x-t></p>
-          <h2><x-t data-i18n="k186">Vamos falar sobre o <em>próximo desafio</em>.</x-t></h2>
-          <p class="lead" style="margin: 18px auto 0;"><x-t data-i18n="k187">Aberto a agências e empresas internacionais em UGC, creator marketing, performance e growth.</x-t></p>
-          <div class="status"><span class="tag">Rio de Janeiro</span><span class="tag"><x-t data-i18n="k188">Remoto</x-t></span><span class="tag"><x-t data-i18n="k189">Híbrido</x-t></span><span class="tag"><x-t data-i18n="k190">Clientes internacionais</x-t></span></div>
+          <p class="eyebrow" style="justify-content: center;"><x-t data-i18n="k186">Contato</x-t></p>
+          <h2><x-t data-i18n="k187">Vamos falar sobre o <em>próximo desafio</em>.</x-t></h2>
+          <p class="lead" style="margin: 18px auto 0;"><x-t data-i18n="k188">Aberto a agências e empresas internacionais em UGC, creator marketing, performance e growth.</x-t></p>
+          <div class="status"><span class="tag">Rio de Janeiro</span><span class="tag"><x-t data-i18n="k189">Remoto</x-t></span><span class="tag"><x-t data-i18n="k190">Híbrido</x-t></span><span class="tag"><x-t data-i18n="k191">Clientes internacionais</x-t></span></div>
           <div class="hero-cta" style="justify-content: center; margin-top: 28px;">
-            <a class="btn btn-primary" href="mailto:nicollasbento@gmail.com"><x-t data-i18n="k191">Enviar e-mail</x-t></a>
+            <a class="btn btn-primary" href="mailto:nicollasbento@gmail.com"><x-t data-i18n="k192">Enviar e-mail</x-t></a>
             <a class="btn btn-secondary" href="https://www.linkedin.com/in/nicollas-bento/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
@@ -1065,7 +1109,7 @@
   </main>
 
   <footer class="pagefoot">
-    <div class="container"><span>© 2026 Nicollas Bento</span><span class="meta">UGC &amp; Creator Marketing · Performance · <x-t data-i18n="k192">Conteúdo</x-t></span></div>
+    <div class="container"><span>© 2026 Nicollas Bento</span><span class="meta">UGC &amp; Creator Marketing · Performance · <x-t data-i18n="k193">Conteúdo</x-t></span></div>
   </footer>
 
   <div class="tip" id="tip" role="tooltip"></div>
@@ -1079,12 +1123,12 @@
       <p class="lead" id="modal-resumo" style="margin-bottom: 18px;"></p>
       <div class="modal-gallery" id="modal-gallery"></div>
       <div class="modal-kpis" id="modal-kpis"></div>
-      <div class="modal-block" style="margin-top: 22px;"><h3><x-t data-i18n="k193">Desafio</x-t></h3><p id="modal-desafio"></p></div>
-      <div class="modal-block"><h3><x-t data-i18n="k194">Minha atuação</x-t></h3><ul id="modal-atuacao"></ul></div>
-      <div class="modal-block" id="modal-ferramentas-block"><h3><x-t data-i18n="k195">Ferramentas</x-t></h3><div class="modal-tools" id="modal-ferramentas"></div></div>
-      <div class="modal-block"><h3><x-t data-i18n="k196">Resultado</x-t></h3><p id="modal-resultado"></p></div>
-      <div class="modal-block" id="modal-reels-block"><h3><x-t data-i18n="k197">Reels em destaque</x-t></h3><p class="reels-note"><x-t data-i18n="k198">Exemplos publicados por embaixadores. Abrem no Instagram.</x-t></p><div class="reels-grid" id="modal-reels"></div></div>
-      <div class="modal-block" id="modal-aprendizado-block"><h3><x-t data-i18n="k199">Aprendizado</x-t></h3><p id="modal-aprendizado"></p></div>
+      <div class="modal-block" style="margin-top: 22px;"><h3><x-t data-i18n="k194">Desafio</x-t></h3><p id="modal-desafio"></p></div>
+      <div class="modal-block"><h3><x-t data-i18n="k195">Minha atuação</x-t></h3><ul id="modal-atuacao"></ul></div>
+      <div class="modal-block" id="modal-ferramentas-block"><h3><x-t data-i18n="k196">Ferramentas</x-t></h3><div class="modal-tools" id="modal-ferramentas"></div></div>
+      <div class="modal-block"><h3><x-t data-i18n="k197">Resultado</x-t></h3><p id="modal-resultado"></p></div>
+      <div class="modal-block" id="modal-reels-block"><h3><x-t data-i18n="k198">Reels em destaque</x-t></h3><p class="reels-note"><x-t data-i18n="k199">Exemplos publicados por embaixadores. Abrem no Instagram.</x-t></p><div class="reels-grid" id="modal-reels"></div></div>
+      <div class="modal-block" id="modal-aprendizado-block"><h3><x-t data-i18n="k200">Aprendizado</x-t></h3><p id="modal-aprendizado"></p></div>
     </div>
   </div>
 
@@ -1179,116 +1223,117 @@
 "k87": "See 8 scripts from my UGC campaigns, with hooks, scenes and production notes",
 "k88": "View scripts",
 "k89": "Results, with context.",
-"k90": "10 brands",
-"k91": "10,254",
-"k92": "applications",
-"k93": "approved creators",
-"k94": "1,333",
-"k95": "videos produced",
-"k96": "live ads",
-"k97": "UGC ads for 10 DTC brands",
-"k98": "964 approved creators and 383 live ads. At HAVN, 69% of videos became ads.",
-"k99": "View case",
-"k100": "via NOVA",
-"k101": "BR &amp; US",
-"k102": "10.6M",
-"k103": "Instagram views",
-"k104": "Reels published",
-"k105": "community members",
-"k106": "SCRL · photo and video editing app",
-"k107": "Ambassador program in Brazil and the US",
-"k108": "314 Reels from 98 creators, 10.6M views and a 412-member community.",
-"k109": "Community",
-"k110": "View case and Reels",
-"k111": "Community and creators for the Dodge Royale launch",
-"k112": "Influencers and Discord community for the Brazil launch.",
-"k113": "Influencers",
-"k114": "View case",
-"k115": "Videos with millions of views",
-"k116": "Scripted and hosted for YouTube, TikTok and Instagram.",
-"k117": "View case",
-"k118": "+32% organic growth in Tablets",
-"k119": "SEO, editorial planning and on-page optimization.",
-"k120": "View case",
-"k121": "Social and performance, together",
-"k122": "Organic and Meta Ads together to drive enrollments.",
-"k123": "View case",
-"k124": "Digital presence for the group's brands",
-"k125": "Editorial, social and paid media across brands.",
-"k126": "Editorial planning",
-"k127": "View case",
-"k128": "Skills",
-"k129": "Creative and numbers, <em>in one place</em>.",
-"k130": "The core of my work today.",
-"k131": "UGC campaign management",
-"k132": "Creator sourcing",
-"k133": "Negotiation",
-"k134": "Briefs and scripts",
-"k135": "Ad hooks",
-"k136": "Creative QA",
-"k137": "Commission programs",
-"k138": "Community management",
-"k139": "Funnel",
-"k140": "A/B testing",
-"k141": "AI &amp; automation",
-"k142": "Process automation",
-"k143": "Content",
-"k144": "Scripting",
-"k145": "On-camera hosting",
-"k146": "Management",
-"k147": "Processes",
-"k148": "Team training",
-"k149": "Experience",
-"k150": "10 years with high-volume brands.",
-"k151": "Current",
-"k152": "Jul 2026 – present · US &amp; EU clients",
-"k153": "Creators in the UK, Spain, Portugal, the US and Brazil.",
-"k154": "<b>964 creators</b> approved from 10,254 applications (74.5% of shortlisted).",
-"k155": "<b>1,333 videos</b> produced and <b>383 ads</b> live; HAVN at 69% of videos running.",
-"k156": "<b>SCRL</b> ambassador program in Brazil and the US: <b>314 Reels</b> from 98 creators, <b>10.6M views</b> and a 412-member community.",
-"k157": "Trybe commission-based UGC program with <b>955 creators</b>.",
-"k158": "Managed social channels and Meta Ads campaigns.",
-"k159": "Audiences, retargeting and A/B tests.",
-"k160": "SEO · Content",
-"k161": "Keyword research, content planning and competitor analysis.",
-"k162": "SEO · Editorial · Zoom &amp; Buscapé",
-"k163": "Up to <b>+32%</b> organic traffic in the Tablets category.",
-"k164": "Marketing · Content · Performance",
-"k165": "Content and performance strategy.",
-"k166": "Trend and audience analysis.",
-"k167": "Content · Campaigns · Video",
-"k168": "Research, scripting and hosting for YouTube, Shorts, TikTok and Instagram, with millions of views.",
-"k169": "Social · Media · Brands",
-"k170": "Editorial planning, social media and paid media.",
-"k171": "Community · Influencers · Krafton",
-"k172": "Influencer and creator outreach for Dodge Royale's Brazil launch.",
-"k173": "Discord community management.",
-"k174": "About",
-"k175": "Creativity with <em>method</em>.",
-"k176": "I've been in front of the camera, been measured on traffic, CPC and conversion, and built communities. UGC brings all three together. I'm looking for international agencies and companies.",
-"k177": "Languages",
-"k178": "Portuguese (native) · English (professional), my working language with clients and creators.",
-"k179": "Based in",
-"k180": "Rio de Janeiro, Brazil · remote for clients in any time zone.",
-"k181": "Education",
-"k182": "B.A. in International Strategic Management and Defense, UFRJ<br>MBA in Marketing and Social Media",
-"k183": "Further studies",
-"k184": "ESPM and Traction, focused on UX writing and growth.",
-"k185": "Contact",
-"k186": "Let's talk about <em>what's next</em>.",
-"k187": "Open to international agencies and companies in UGC, creator marketing, performance and growth.",
-"k188": "Remote",
-"k189": "Hybrid",
-"k190": "International clients",
-"k191": "Send an email",
-"k192": "Content",
-"k193": "Challenge",
-"k194": "My role",
-"k195": "Tools",
-"k196": "Result",
-"k197": "Top Reels",
-"k198": "Examples posted by ambassadors. They open on Instagram.",
-"k199": "Takeaway"
+"k90": "Swipe or use the arrows",
+"k91": "10 brands",
+"k92": "10,254",
+"k93": "applications",
+"k94": "approved creators",
+"k95": "1,333",
+"k96": "videos produced",
+"k97": "live ads",
+"k98": "UGC ads for 10 DTC brands",
+"k99": "964 approved creators and 383 live ads. At HAVN, 69% of videos became ads.",
+"k100": "View case",
+"k101": "via NOVA",
+"k102": "BR &amp; US",
+"k103": "10.6M",
+"k104": "Instagram views",
+"k105": "Reels published",
+"k106": "community members",
+"k107": "SCRL · photo and video editing app",
+"k108": "Ambassador program in Brazil and the US",
+"k109": "314 Reels from 98 creators, 10.6M views and a 412-member community.",
+"k110": "Community",
+"k111": "View case and Reels",
+"k112": "Community and creators for the Dodge Royale launch",
+"k113": "Influencers and Discord community for the Brazil launch.",
+"k114": "Influencers",
+"k115": "View case",
+"k116": "Videos with millions of views",
+"k117": "Scripted and hosted for YouTube, TikTok and Instagram.",
+"k118": "View case",
+"k119": "+32% organic growth in Tablets",
+"k120": "SEO, editorial planning and on-page optimization.",
+"k121": "View case",
+"k122": "Social and performance, together",
+"k123": "Organic and Meta Ads together to drive enrollments.",
+"k124": "View case",
+"k125": "Digital presence for the group's brands",
+"k126": "Editorial, social and paid media across brands.",
+"k127": "Editorial planning",
+"k128": "View case",
+"k129": "Skills",
+"k130": "Creative and numbers, <em>in one place</em>.",
+"k131": "The core of my work today.",
+"k132": "UGC campaign management",
+"k133": "Creator sourcing",
+"k134": "Negotiation",
+"k135": "Briefs and scripts",
+"k136": "Ad hooks",
+"k137": "Creative QA",
+"k138": "Commission programs",
+"k139": "Community management",
+"k140": "Funnel",
+"k141": "A/B testing",
+"k142": "AI &amp; automation",
+"k143": "Process automation",
+"k144": "Content",
+"k145": "Scripting",
+"k146": "On-camera hosting",
+"k147": "Management",
+"k148": "Processes",
+"k149": "Team training",
+"k150": "Experience",
+"k151": "10 years with high-volume brands.",
+"k152": "Current",
+"k153": "Jul 2026 – present · US &amp; EU clients",
+"k154": "Creators in the UK, Spain, Portugal, the US and Brazil.",
+"k155": "<b>964 creators</b> approved from 10,254 applications (74.5% of shortlisted).",
+"k156": "<b>1,333 videos</b> produced and <b>383 ads</b> live; HAVN at 69% of videos running.",
+"k157": "<b>SCRL</b> ambassador program in Brazil and the US: <b>314 Reels</b> from 98 creators, <b>10.6M views</b> and a 412-member community.",
+"k158": "Trybe commission-based UGC program with <b>955 creators</b>.",
+"k159": "Managed social channels and Meta Ads campaigns.",
+"k160": "Audiences, retargeting and A/B tests.",
+"k161": "SEO · Content",
+"k162": "Keyword research, content planning and competitor analysis.",
+"k163": "SEO · Editorial · Zoom &amp; Buscapé",
+"k164": "Up to <b>+32%</b> organic traffic in the Tablets category.",
+"k165": "Marketing · Content · Performance",
+"k166": "Content and performance strategy.",
+"k167": "Trend and audience analysis.",
+"k168": "Content · Campaigns · Video",
+"k169": "Research, scripting and hosting for YouTube, Shorts, TikTok and Instagram, with millions of views.",
+"k170": "Social · Media · Brands",
+"k171": "Editorial planning, social media and paid media.",
+"k172": "Community · Influencers · Krafton",
+"k173": "Influencer and creator outreach for Dodge Royale's Brazil launch.",
+"k174": "Discord community management.",
+"k175": "About",
+"k176": "Creativity with <em>method</em>.",
+"k177": "I've been in front of the camera, been measured on traffic, CPC and conversion, and built communities. UGC brings all three together. I'm looking for international agencies and companies.",
+"k178": "Languages",
+"k179": "Portuguese (native) · English (professional), my working language with clients and creators.",
+"k180": "Based in",
+"k181": "Rio de Janeiro, Brazil · remote for clients in any time zone.",
+"k182": "Education",
+"k183": "B.A. in International Strategic Management and Defense, UFRJ<br>MBA in Marketing and Social Media",
+"k184": "Further studies",
+"k185": "ESPM and Traction, focused on UX writing and growth.",
+"k186": "Contact",
+"k187": "Let's talk about <em>what's next</em>.",
+"k188": "Open to international agencies and companies in UGC, creator marketing, performance and growth.",
+"k189": "Remote",
+"k190": "Hybrid",
+"k191": "International clients",
+"k192": "Send an email",
+"k193": "Content",
+"k194": "Challenge",
+"k195": "My role",
+"k196": "Tools",
+"k197": "Result",
+"k198": "Top Reels",
+"k199": "Examples posted by ambassadors. They open on Instagram.",
+"k200": "Takeaway"
 };
     var CASES = {
       pt: {
@@ -1559,6 +1604,24 @@
       Array.prototype.slice.call(list.children).forEach(function (c) { var d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); list.appendChild(d); });
       list.style.setProperty('--dur', (list.children.length * 2.6) + 's');
     });
+
+    // Carrossel de cases
+    (function () {
+      var rail = document.getElementById('cases-rail'); if (!rail) return;
+      var cards = rail.querySelectorAll('.case-row'), iEl = document.getElementById('rail-i'), prev = document.getElementById('rail-prev'), next = document.getElementById('rail-next');
+      document.getElementById('rail-n').textContent = cards.length;
+      function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth; }
+      function update() {
+        var max = rail.scrollWidth - rail.clientWidth - 2;
+        var i = rail.scrollLeft >= max ? cards.length : Math.round(rail.scrollLeft / step()) + 1;
+        iEl.textContent = Math.min(cards.length, Math.max(1, i));
+        prev.disabled = rail.scrollLeft <= 2; next.disabled = rail.scrollLeft >= max;
+      }
+      prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
+      rail.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update); update();
+    })();
     document.querySelectorAll('[data-case]').forEach(function (el) {
       el.addEventListener('click', function () { openCase(el.getAttribute('data-case')); });
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(el.getAttribute('data-case')); } });
