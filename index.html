@@ -622,6 +622,17 @@
     .cases-rail .chip { white-space: nowrap; }
     .cases-rail .case-thumbs { width: 100%; }
     @media (max-width: 640px) { .cases-rail .case-visual { min-height: 220px; padding: 16px; } .cases-rail .case-visual, .cases-rail .case-thumbs { height: auto; } .cases-rail .case-thumbs { min-height: 220px; } }
+
+    /* --- v4.4: destaque de Prova de habilidade no menu --- */
+    .topnav nav a.nav-proof, .topnav:not(.scrolled) nav a.nav-proof { background: var(--accent); color: #fff; padding: 6px 12px; border-radius: 2px; margin: -6px 0; transition: background .3s var(--ease); }
+    .topnav nav a.nav-proof::after { display: none; }
+    .topnav nav a.nav-proof:hover { background: #0A0A0A; }
+    .topnav:not(.scrolled) nav a.nav-proof:hover { background: #fff; color: #0A0A0A; }
+    @media (max-width: 900px) { .topnav nav a.nav-proof { margin: 2px 0; padding: 6px 10px; order: -1; } }
+
+    /* --- v4.5: nome no hero --- */
+    .hero h1 { margin-top: 0; }
+    .hero h1 em { font-size: 0.84em; font-weight: 700; letter-spacing: -0.055em; }
   </style>
 </head>
 <body>
@@ -633,15 +644,16 @@
         <a href="#trajetoria"><x-t data-i18n="k2">Trajetória</x-t></a>
         <a href="#nova" class="nav-nova">NOVA · UGC</a>
         <a href="#cases">Cases</a>
-        <a href="#experiencia"><x-t data-i18n="k3">Experiência</x-t></a>
-        <a href="#sobre"><x-t data-i18n="k4">Sobre</x-t></a>
+        <a href="roteiros.html" class="nav-proof"><x-t data-i18n="k3">Prova de habilidade</x-t></a>
+        <a href="#experiencia"><x-t data-i18n="k4">Experiência</x-t></a>
+        <a href="#sobre"><x-t data-i18n="k5">Sobre</x-t></a>
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Idioma" data-en-aria-label="Language">
           <button type="button" data-lang="pt" aria-pressed="true">PT</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn-primary btn-sm" href="#contato"><x-t data-i18n="k5">Contato</x-t></a>
+        <a class="btn btn-primary btn-sm" href="#contato"><x-t data-i18n="k6">Contato</x-t></a>
       </div>
     </div>
   </header>
@@ -652,7 +664,6 @@
       <div class="container">
         <div class="hero-grid">
           <div class="reveal">
-            <span class="chip"><span class="dot"></span><x-t data-i18n="k6">10 anos em marketing · hoje UGC na NOVA</x-t></span>
             <h1>Nicollas<br><em>Bento</em></h1>
             <p class="hero-role"><strong>UGC &amp; Creator Marketing</strong> · Performance · <x-t data-i18n="k7">Conteúdo</x-t></p>
             <p class="lead"><x-t data-i18n="k8">UGC Campaign Manager com 10 anos em conteúdo e performance para marcas globais. Hoje gerencio campanhas de UGC para marcas DTC dos EUA e da Europa.</x-t></p>
@@ -1136,10 +1147,10 @@
     var I18N_EN = {
 "k1": "Skip to content",
 "k2": "Career",
-"k3": "Experience",
-"k4": "About",
-"k5": "Contact",
-"k6": "10 years in marketing · now UGC at NOVA",
+"k3": "Proof of work",
+"k4": "Experience",
+"k5": "About",
+"k6": "Contact",
 "k7": "Content",
 "k8": "UGC Campaign Manager with 10 years in content and performance marketing for global brands. I currently run UGC campaigns for US and European DTC brands.",
 "k9": "See my career",
