@@ -555,6 +555,55 @@
       .ticker .brand-list { animation: none; flex-wrap: wrap; width: auto; }
       .ticker { -webkit-mask-image: none; mask-image: none; }
     }
+
+    /* --- v4.1: hero, Sobre e Contato em preto; setores em verde claro; logos --- */
+    :root { --tint: #EFF7F1; }
+    .hero, #sobre, #contato {
+      --bg: #0A0A0A; --bg-2: #111111; --surface: #141414; --surface-2: #1C1C1C;
+      --fg: #FFFFFF; --muted: rgba(255,255,255,0.68); --dim: rgba(255,255,255,0.5);
+      --border: rgba(255,255,255,0.12); --border-2: rgba(255,255,255,0.28);
+      --accent: #4ADE80; --accent-soft: rgba(74,222,128,0.12);
+      background: var(--bg); color: var(--fg); border-top: 0;
+    }
+    #sobre + #contato { padding-top: 0; }
+    .hero .btn-primary, #sobre .btn-primary, #contato .btn-primary { background: #fff; color: #0A0A0A; }
+    .hero .btn-primary:hover, #sobre .btn-primary:hover, #contato .btn-primary:hover { background: var(--accent); color: #0A0A0A; }
+    .hero .btn-secondary:hover, #sobre .btn-secondary:hover, #contato .btn-secondary:hover { background: #fff; color: #0A0A0A; border-color: #fff; }
+    .hero .chip, #sobre .chip, #contato .chip { border-color: rgba(74,222,128,0.35); }
+    .hero .tag, #sobre .tag, #contato .tag, #sobre .fact, #contato .contact-card { background: transparent; }
+    #contato .contact-card:hover { border-color: #fff; }
+    .pagefoot { border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* Hero: foto se funde no preto */
+    .hero { padding-top: clamp(112px, 12vw, 150px); }
+    .hero h1 { color: #fff; }
+    .hero h1 em { color: var(--accent); }
+    .hero-photo { max-width: 560px; }
+    .hero-photo img { border-radius: 0;
+      -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 45%, #000 45%, transparent 100%);
+      mask-image: radial-gradient(ellipse 70% 72% at 50% 45%, #000 45%, transparent 100%); }
+    .kpi-strip { background: transparent; }
+
+    /* Menu: branco sobre o hero, normal depois de rolar */
+    .topnav:not(.scrolled) .logo, .topnav:not(.scrolled) nav a { color: #fff; }
+    .topnav:not(.scrolled) nav a.nav-nova { color: #4ADE80; }
+    .topnav:not(.scrolled) .lang-switch { border-color: rgba(255,255,255,0.3); }
+    .topnav:not(.scrolled) .lang-switch button { color: rgba(255,255,255,0.7); }
+    .topnav:not(.scrolled) .lang-switch button[aria-pressed="true"] { background: #fff; color: #0A0A0A; }
+    .topnav:not(.scrolled) .btn-primary { background: #fff; color: #0A0A0A; }
+    @media (max-width: 900px) { .topnav:not(.scrolled) { background: rgba(10,10,10,0.9); } }
+
+    /* Setores em verde bem claro para quebrar o branco */
+    #trajetoria, .nova, #competencias { background: var(--tint); --surface: #FFFFFF; --bg-2: #FFFFFF; border-top: 0; }
+    .nova .role-card, .nova .scripts-cta, #competencias .skill.feature { background: #fff; }
+    #trajetoria .jstep::before { background: var(--tint); }
+    #trajetoria .jstep.now::before { background: var(--accent); }
+
+    /* Logos */
+    .brand-logo { width: 56px; height: 56px; border-radius: 12px; display: block; }
+    .brand-logo.sm { width: 40px; height: 40px; border-radius: 9px; }
+    .role-top { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+    .cv-brand { display: inline-flex; align-items: center; gap: 10px; }
   
     .sp-hero { padding: clamp(120px, 14vw, 160px) 0 clamp(40px, 5vw, 64px); }
     .sp-hero h1 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.05em; font-size: clamp(48px, 7vw, 96px); line-height: .95; margin: 8px 0 20px; }
