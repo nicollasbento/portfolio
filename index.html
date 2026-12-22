@@ -1323,6 +1323,7 @@
       <div class="modal-block" id="modal-ferramentas-block"><h3><x-t data-i18n="k196">Ferramentas</x-t></h3><div class="modal-tools" id="modal-ferramentas"></div></div>
       <div class="modal-block"><h3><x-t data-i18n="k197">Resultado</x-t></h3><p id="modal-resultado"></p></div>
       <div class="modal-block" id="modal-reels-block"><h3><x-t data-i18n="k198">Reels em destaque</x-t></h3><p class="reels-note"><x-t data-i18n="k199">Exemplos publicados por embaixadores. Abrem no Instagram.</x-t></p><div class="reels-grid" id="modal-reels"></div></div>
+      <div class="modal-block" id="modal-tiktoks-block"><h3><x-t data-i18n="k230">Vídeos em destaque</x-t></h3><p class="reels-note"><x-t data-i18n="k231">Roteirizados e apresentados por mim. Abrem no TikTok.</x-t></p><div class="reels-grid" id="modal-tiktoks"></div></div>
       <div class="modal-block" id="modal-aprendizado-block"><h3><x-t data-i18n="k200">Aprendizado</x-t></h3><p id="modal-aprendizado"></p></div>
     </div>
   </div>
@@ -1528,6 +1529,8 @@
 "k197": "Result",
 "k198": "Top Reels",
 "k199": "Examples posted by ambassadors. They open on Instagram.",
+"k230": "Featured videos",
+"k231": "Scripted and hosted by me. They open on TikTok.",
 "k200": "Takeaway",
 "k201": "Proof of work",
 "k202": "Real scripts <em>from paid campaigns</em>.",
@@ -1774,6 +1777,7 @@
       ['us', 'DgMa4OIyPLZ', '22k', '22 mil'], ['us', 'DgrEQvQtsnX', '22k', '22 mil'], ['us', 'Df-5tJWgaSi', '21k', '21 mil'], ['us', 'DgmAAwdTq8W', '15k', '15 mil'],
       ['br', 'Dg03d4eSa_I', '104k+', '104 mil+'], ['br', 'Dgxf-glRbvq', '57k+', '57 mil+'], ['br', 'DgqaRYhhyf_', '54k+', '54 mil+'], ['br', 'Dga0kwpp8bp', '22k+', '22 mil+']
     ];
+    var OLX_TIKTOKS = ['ZSGv7mmRo', 'ZSGv7AWa7', 'ZSGv7QdfS', 'ZSGv7fHhf'];
     function openCase(key, keepFocus) {
       var d = CASES[LANG][key]; if (!d) return;
       currentCase = key;
@@ -1801,6 +1805,13 @@
           return '<a class="reel-card" href="https://www.instagram.com/reel/' + r[1] + '/" target="_blank" rel="noopener noreferrer"><span class="reel-mk">' + mk + '</span><strong>' + v + '</strong><span class="reel-go">Instagram ↗</span></a>';
         }).join('');
       } else { rb.style.display = 'none'; }
+      var tb = $('modal-tiktoks-block');
+      if (key === 'olx') {
+        tb.style.display = '';
+        $('modal-tiktoks').innerHTML = OLX_TIKTOKS.map(function (id, i) {
+          return '<a class="reel-card" href="https://vt.tiktok.com/' + id + '/" target="_blank" rel="noopener noreferrer"><span class="reel-mk">OLX</span><strong>' + (LANG === 'en' ? 'Video ' : 'Vídeo ') + (i + 1) + '</strong><span class="reel-go">TikTok ↗</span></a>';
+        }).join('');
+      } else { tb.style.display = 'none'; }
       var ab = $('modal-aprendizado-block');
       if (d.aprendizado) { ab.style.display = ''; $('modal-aprendizado').textContent = d.aprendizado; } else { ab.style.display = 'none'; }
       if (!keepFocus) {
