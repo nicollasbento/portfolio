@@ -749,7 +749,7 @@
   <header class="topnav scrolled">
     <div class="container topnav-inner">
       <a href="/" class="logo">Nicollas Bento<span>.</span></a>
-      <nav aria-label="Main"><a href="/#cases"><x-t data-i18n="r65">← Voltar ao portfólio</x-t></a></nav>
+      <nav aria-label="Main"><a href="/#prova"><x-t data-i18n="r65">← Voltar ao portfólio</x-t></a></nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Idioma" data-en-aria-label="Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
         <a class="btn btn-primary btn-sm" href="/#contato"><x-t data-i18n="r66">Contato</x-t></a>
@@ -925,6 +925,14 @@
       if (l !== 'pt') setLang(l, false);
     })();
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    (function () {
+      function openFromHash() {
+        var m = location.hash.match(/^#(s[1-8])$/); if (!m) return;
+        var d = document.getElementById(m[1]); if (!d) return;
+        d.open = true; setTimeout(function () { d.scrollIntoView({ block: 'start' }); }, 60);
+      }
+      openFromHash(); window.addEventListener('hashchange', openFromHash);
+    })();
   </script>
 </body>
 </html>

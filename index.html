@@ -717,6 +717,62 @@
       .modal-panel { padding: 22px 18px; }
     }
     @media (max-width: 900px) { .topnav nav a.nav-proof, .topnav:not(.scrolled) nav a.nav-proof { margin: 2px 0; padding: 6px 10px; } }
+
+    /* --- v4.5: Proof of work na home; Competências compactas --- */
+    #prova { --bg: #0A0A0A; --bg-2: #111111; --surface: #141414; --surface-2: #1C1C1C;
+      --fg: #FFFFFF; --muted: rgba(255,255,255,0.68); --dim: rgba(255,255,255,0.5);
+      --border: rgba(255,255,255,0.14); --border-2: rgba(255,255,255,0.28);
+      --accent: #4ADE80; background: var(--bg); color: var(--fg); border-top: 0; }
+    #prova .btn-primary { background: #fff; color: #0A0A0A; }
+    #prova .btn-primary:hover { background: var(--accent); color: #0A0A0A; }
+    #prova .btn-secondary:hover { background: #fff; color: #0A0A0A; border-color: #fff; }
+    .proof-head { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+    .proof-head .section-head { margin-bottom: 0; }
+    .proof-stats { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 22px 36px; }
+    .proof-stats strong { display: block; font-family: var(--font-display); font-size: clamp(36px, 4vw, 52px); font-weight: 600; line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
+    .proof-stats span { font-size: 13px; color: var(--muted); }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .proof-card { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); transition: border-color .3s var(--ease), transform .3s var(--ease); }
+    .proof-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .proof-card .meta { color: var(--dim); }
+    .proof-card .meta .num { color: var(--accent); }
+    .proof-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+    .proof-hook { font-size: 14.5px; line-height: 1.5; color: var(--fg); border-left: 2px solid var(--accent); padding-left: 12px; flex: 1; }
+    .proof-hook span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 4px; }
+    .proof-tags { font-size: 12.5px; color: var(--muted); }
+    .proof-go { font-size: 14px; font-weight: 500; color: var(--accent); }
+    .proof-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    @media (max-width: 1100px) { .proof-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 800px) {
+      .proof-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+      .proof-stats { grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 24px; }
+      .proof-stats strong { font-size: 30px; }
+      .proof-stats span { font-size: 12px; }
+    }
+    @media (max-width: 600px) {
+      .proof-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
+      .proof-grid::-webkit-scrollbar { display: none; }
+      .proof-card { flex: 0 0 82%; scroll-snap-align: start; padding: 18px; }
+      .proof-stats { grid-template-columns: repeat(2, auto); }
+      .proof-cta .btn { width: 100%; justify-content: center; }
+    }
+    #competencias { background: var(--bg); border-top: 1px solid var(--border); }
+    .sc-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+    .sc-head .eyebrow { margin-bottom: 10px; }
+    .sc-head h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -0.02em; }
+    .sc-list { margin: 0; }
+    .sc-row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.55; }
+    .sc-row:first-child { padding-top: 0; }
+    .sc-row:last-child { border-bottom: 0; }
+    .sc-row dt { font-weight: 600; color: var(--fg); }
+    .sc-row dt small { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+    .sc-row dd { margin: 0; color: var(--muted); }
+    .sc-row dd span:not(:last-child)::after { content: " · "; color: var(--dim); }
+    @media (max-width: 900px) {
+      .sc-wrap { grid-template-columns: 1fr; gap: 20px; }
+      .sc-row { grid-template-columns: 1fr; gap: 2px; }
+      .sc-row dt small { display: inline; margin-left: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -947,11 +1003,59 @@
           </div>
         </div>
         <p class="source-note reveal"><x-t data-i18n="k85">Fonte: painéis das 10 contas, 15/12/2026. Cada versão de hook conta como vídeo.</x-t></p>
-        <a class="scripts-cta reveal" href="roteiros.html">
-          <span class="meta"><x-t data-i18n="k86">Prova de habilidade</x-t></span>
-          <strong><x-t data-i18n="k87">Veja 8 roteiros das minhas campanhas de UGC, com hooks, cenas e notas de produção</x-t></strong>
-          <span class="arrow"><x-t data-i18n="k88">Ver roteiros</x-t></span>
-        </a>
+      </div>
+    </section>
+
+    <!-- Proof of work -->
+    <section class="section divider" id="prova">
+      <div class="container">
+        <div class="proof-head">
+          <div class="section-head reveal">
+            <p class="eyebrow"><x-t data-i18n="k201">Prova de habilidade</x-t></p>
+            <h2><x-t data-i18n="k202">Roteiros reais <em>de campanhas pagas</em>.</x-t></h2>
+            <p class="lead"><x-t data-i18n="k203">Roteiros que escrevi para campanhas pagas de UGC: hooks para teste, cenas e notas de produção. Escritos em inglês para o cliente, gravados no idioma de cada mercado.</x-t></p>
+          </div>
+          <div class="proof-stats reveal">
+            <div><strong class="num">8</strong><span><x-t data-i18n="k204">roteiros</x-t></span></div>
+            <div><strong class="num">23</strong><span>hooks</span></div>
+            <div><strong class="num">5</strong><span><x-t data-i18n="k205">mercados</x-t></span></div>
+            <div><strong class="num">4</strong><span><x-t data-i18n="k206">idiomas de gravação</x-t></span></div>
+          </div>
+        </div>
+        <div class="proof-grid">
+          <a class="proof-card reveal" href="roteiros.html#s1">
+            <span class="meta"><span class="num">01</span> · <x-t data-i18n="k208">Shot anti-ressaca · Reino Unido · EN</x-t></span>
+            <h3>&quot;I found this&quot;</h3>
+            <p class="proof-hook"><span>Hook</span>“Guys, you have no idea what I just found. It&#x27;s a hangover shot. Yes, I know, we&#x27;ve all seen those. Hear me out.”</p>
+            <span class="proof-tags"><x-t data-i18n="k209">UGC · descoberta</x-t> · 3 hooks</span>
+            <span class="proof-go arrow"><x-t data-i18n="k216">Ver roteiro</x-t></span>
+          </a>
+          <a class="proof-card reveal" href="roteiros.html#s4">
+            <span class="meta"><span class="num">04</span> · <x-t data-i18n="k210">Suplemento para cães · França · FR</x-t></span>
+            <h3>Itch + dental routine</h3>
+            <p class="proof-hook"><span>Hook</span>“What if your dog&#x27;s constant itching isn&#x27;t really about the skin?”</p>
+            <span class="proof-tags"><x-t data-i18n="k211">UGC · lifestyle</x-t> · 3 hooks</span>
+            <span class="proof-go arrow"><x-t data-i18n="k216">Ver roteiro</x-t></span>
+          </a>
+          <a class="proof-card reveal" href="roteiros.html#s6">
+            <span class="meta"><span class="num">06</span> · <x-t data-i18n="k212">Shapewear · Holanda · NL</x-t></span>
+            <h3>Body shaper short</h3>
+            <p class="proof-hook"><span>Hook</span>“I always thought shapewear was uncomfortable... until this one changed my whole look and my confidence.”</p>
+            <span class="proof-tags"><x-t data-i18n="k213">UGC · antes e depois</x-t> · 3 hooks</span>
+            <span class="proof-go arrow"><x-t data-i18n="k216">Ver roteiro</x-t></span>
+          </a>
+          <a class="proof-card reveal" href="roteiros.html#s7">
+            <span class="meta"><span class="num">07</span> · <x-t data-i18n="k214">Bebida diária all-in-one · Europa · EN</x-t></span>
+            <h3>&quot;I have forty seconds&quot;</h3>
+            <p class="proof-hook"><span>Hook</span>“I tried to have a wellness routine for about six years. I don&#x27;t have one. What I have is forty seconds.”</p>
+            <span class="proof-tags"><x-t data-i18n="k215">UGC · depoimento</x-t> · 3 hooks</span>
+            <span class="proof-go arrow"><x-t data-i18n="k216">Ver roteiro</x-t></span>
+          </a>
+        </div>
+        <div class="proof-cta reveal">
+          <a class="btn btn-primary arrow" href="roteiros.html"><x-t data-i18n="k207">Ver os 8 roteiros completos</x-t></a>
+          <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1ZNkm0oyrLCimqjdR7AxcUrzS37uUfLbC" target="_blank" rel="noopener noreferrer"><x-t data-i18n="k217">Vídeos finais no Google Drive</x-t></a>
+        </div>
       </div>
     </section>
 
@@ -1080,30 +1184,6 @@
       </div>
     </section>
 
-    <!-- Competências -->
-    <section class="section divider" id="competencias">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><x-t data-i18n="k129">Competências</x-t></p>
-          <h2><x-t data-i18n="k130">Criativo e números, <em>no mesmo lugar</em>.</x-t></h2>
-        </div>
-        <div class="skills">
-          <div class="skill feature reveal">
-            <div><h3 class="h-sub">UGC &amp; Creators</h3><p><x-t data-i18n="k131">O centro do meu trabalho hoje.</x-t></p></div>
-            <div class="skill-list">
-              <span class="tag"><x-t data-i18n="k132">Gestão de campanhas UGC</x-t></span><span class="tag"><x-t data-i18n="k133">Seleção de criadores</x-t></span><span class="tag"><x-t data-i18n="k134">Negociação</x-t></span><span class="tag"><x-t data-i18n="k135">Briefs e roteiros</x-t></span><span class="tag"><x-t data-i18n="k136">Hooks para anúncios</x-t></span><span class="tag"><x-t data-i18n="k137">QA de criativos</x-t></span><span class="tag">Partnership Ads</span><span class="tag"><x-t data-i18n="k138">Programas de afiliados</x-t></span><span class="tag">TikTok Shop Affiliate</span><span class="tag"><x-t data-i18n="k139">Gestão de comunidade</x-t></span>
-            </div>
-          </div>
-          <div class="skill reveal"><h3 class="h-sub">Performance</h3><div class="skill-list"><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag"><x-t data-i18n="k140">Funil</x-t></span><span class="tag"><x-t data-i18n="k141">Testes A/B</x-t></span><span class="tag">Remarketing</span></div></div>
-          <div class="skill reveal"><h3 class="h-sub">Analytics</h3><div class="skill-list"><span class="tag">GA4</span><span class="tag">Looker Studio</span><span class="tag">Google Sheets</span><span class="tag">KPIs</span><span class="tag">Dashboards</span></div></div>
-          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k142">IA e automação</x-t></h3><div class="skill-list"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">ChatGPT</span><span class="tag">Gemini</span><span class="tag"><x-t data-i18n="k143">Automação de processos</x-t></span></div></div>
-          <div class="skill reveal"><h3 class="h-sub">SEO</h3><div class="skill-list"><span class="tag">Keyword Research</span><span class="tag">SEO On Page</span><span class="tag">Search Console</span><span class="tag">Semrush</span></div></div>
-          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k144">Conteúdo</x-t></h3><div class="skill-list"><span class="tag">Copywriting</span><span class="tag">UX Writing</span><span class="tag">Storytelling</span><span class="tag"><x-t data-i18n="k145">Roteiros</x-t></span><span class="tag"><x-t data-i18n="k146">Apresentação em vídeo</x-t></span></div></div>
-          <div class="skill reveal"><h3 class="h-sub"><x-t data-i18n="k147">Gestão</x-t></h3><div class="skill-list"><span class="tag">ClickUp</span><span class="tag">Slack</span><span class="tag"><x-t data-i18n="k148">Processos</x-t></span><span class="tag"><x-t data-i18n="k149">Treinamento de time</x-t></span></div></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Experiência -->
     <section class="section divider" id="experiencia">
       <div class="container exp-grid">
@@ -1160,6 +1240,25 @@
             <div class="exp-panel" id="exp-p8"><ul><li><x-t data-i18n="k173">Influenciadores e creators no lançamento de Dodge Royale no Brasil.</x-t></li><li><x-t data-i18n="k174">Gestão da comunidade no Discord.</x-t></li></ul></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Competências (compacto) -->
+    <section class="section-tight divider" id="competencias">
+      <div class="container sc-wrap reveal">
+        <div class="sc-head">
+          <p class="eyebrow"><x-t data-i18n="k129">Competências</x-t></p>
+          <h2><x-t data-i18n="k130">Criativo e números, <em>no mesmo lugar</em>.</x-t></h2>
+        </div>
+        <dl class="sc-list">
+          <div class="sc-row"><dt>UGC &amp; Creators<small><x-t data-i18n="k131">O centro do meu trabalho hoje.</x-t></small></dt><dd><span><x-t data-i18n="k132">Gestão de campanhas UGC</x-t></span><span><x-t data-i18n="k133">Seleção de criadores</x-t></span><span><x-t data-i18n="k134">Negociação</x-t></span><span><x-t data-i18n="k135">Briefs e roteiros</x-t></span><span><x-t data-i18n="k136">Hooks para anúncios</x-t></span><span><x-t data-i18n="k137">QA de criativos</x-t></span><span>Partnership Ads</span><span><x-t data-i18n="k138">Programas de afiliados</x-t></span><span>TikTok Shop Affiliate</span><span><x-t data-i18n="k139">Gestão de comunidade</x-t></span></dd></div>
+          <div class="sc-row"><dt>Performance</dt><dd><span>Meta Ads</span><span>Google Ads</span><span><x-t data-i18n="k140">Funil</x-t></span><span><x-t data-i18n="k141">Testes A/B</x-t></span><span>Remarketing</span></dd></div>
+          <div class="sc-row"><dt>Analytics</dt><dd><span>GA4</span><span>Looker Studio</span><span>Google Sheets</span><span>KPIs</span><span>Dashboards</span></dd></div>
+          <div class="sc-row"><dt><x-t data-i18n="k142">IA e automação</x-t></dt><dd><span>Claude</span><span>Claude Code</span><span>ChatGPT</span><span>Gemini</span><span><x-t data-i18n="k143">Automação de processos</x-t></span></dd></div>
+          <div class="sc-row"><dt>SEO</dt><dd><span>Keyword Research</span><span>SEO On Page</span><span>Search Console</span><span>Semrush</span></dd></div>
+          <div class="sc-row"><dt><x-t data-i18n="k144">Conteúdo</x-t></dt><dd><span>Copywriting</span><span>UX Writing</span><span>Storytelling</span><span><x-t data-i18n="k145">Roteiros</x-t></span><span><x-t data-i18n="k146">Apresentação em vídeo</x-t></span></dd></div>
+          <div class="sc-row"><dt><x-t data-i18n="k147">Gestão</x-t></dt><dd><span>ClickUp</span><span>Slack</span><span><x-t data-i18n="k148">Processos</x-t></span><span><x-t data-i18n="k149">Treinamento de time</x-t></span></dd></div>
+        </dl>
       </div>
     </section>
 
@@ -1428,7 +1527,24 @@
 "k197": "Result",
 "k198": "Top Reels",
 "k199": "Examples posted by ambassadors. They open on Instagram.",
-"k200": "Takeaway"
+"k200": "Takeaway",
+"k201": "Proof of work",
+"k202": "Real scripts <em>from paid campaigns</em>.",
+"k203": "Scripts I wrote for paid UGC campaigns: testable hooks, scenes and production notes. Written in English for the client, filmed in each market’s language.",
+"k204": "scripts",
+"k205": "markets",
+"k206": "filming languages",
+"k207": "See all 8 full scripts",
+"k208": "Hangover shot · UK · EN",
+"k209": "UGC · discovery",
+"k210": "Dog supplement · France · FR",
+"k211": "UGC · lifestyle",
+"k212": "Shapewear · Netherlands · NL",
+"k213": "UGC · before &amp; after",
+"k214": "All-in-one daily drink · Europe · EN",
+"k215": "UGC · testimonial",
+"k216": "View script",
+"k217": "Final videos on Google Drive"
 };
     var CASES = {
       pt: {
